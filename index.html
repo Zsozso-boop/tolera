@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a5a68">
+<title>Tolera – hisztamin, szorbit, fruktóz, laktóz</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tolera">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, quick to read in a shop aisle – like a well-made pharmacy leaflet.
+   IDEA: a pocket label-checker; every food is a little four-light "signal card".
+   PICTURE: the four coloured signal tiles (H · Sz · F · Gy) are the hero of every screen.
+   COLOUR and TYPE: off-white paper, petrol-blue brand, traffic-light ratings with symbols; Figtree, 4 sizes.
+   LAYOUT: one phone column, sticky search on top, tab bar at the bottom, full-screen detail sheets. */
+:root{color-scheme:light;--bg:#f3f4f1;--card:#fff;--ink:#131715;--mut:#5a635d;--line:#e0e5df;--brand:#0a5a68;--brand2:#e2f0f2;--onbrand:#fff;
+--g:#17784a;--gbg:#e2f3e9;--y:#8f6200;--ybg:#fcefcf;--o:#b84700;--obg:#ffe3cf;--r:#b3261e;--rbg:#fbe2df;--u:#646d67;--ubg:#eaedea;--shadow:0 1px 2px rgb(0 0 0/.05),0 4px 16px rgb(0 0 0/.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1110;--card:#161b19;--ink:#eaefeb;--mut:#9aa59e;--line:#27302c;--brand:#62c4d3;--brand2:#12292d;--onbrand:#062227;
+--g:#4fd08b;--gbg:#11281c;--y:#f0c04c;--ybg:#2b230f;--o:#ff9d57;--obg:#35200f;--r:#ff8179;--rbg:#321716;--u:#a1aaa4;--ubg:#212725;--shadow:none}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1110;--card:#161b19;--ink:#eaefeb;--mut:#9aa59e;--line:#27302c;--brand:#62c4d3;--brand2:#12292d;--onbrand:#062227;
+--g:#4fd08b;--gbg:#11281c;--y:#f0c04c;--ybg:#2b230f;--o:#ff9d57;--obg:#35200f;--r:#ff8179;--rbg:#321716;--u:#a1aaa4;--ubg:#212725;--shadow:none}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:640px;margin:0 auto;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid transparent}
+.top.scrolled{border-bottom-color:var(--line)}
+.brandrow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.logo{display:grid;grid-template-columns:repeat(2,9px);gap:3px}
+.logo i{width:9px;height:9px;border-radius:3px;display:block}
+.brandrow h1{font-size:20px;line-height:1;margin:0;font-weight:800;letter-spacing:-.01em}
+.brandrow small{display:block;color:var(--mut);font-size:13px;font-weight:500;margin-top:3px}
+.brandrow .sp{flex:1}
+.iconbtn{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:inline-grid;place-items:center;cursor:pointer;padding:0 10px;font-weight:700;font-size:14px}
+.search{position:relative}
+.search input{width:100%;height:54px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:0 48px 0 48px;font-size:17px;box-shadow:var(--shadow)}
+.search input:focus{border-color:var(--brand);outline:none}
+.search svg{position:absolute;left:16px;top:17px;width:20px;height:20px;color:var(--mut)}
+.search input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+.search .clr{position:absolute;right:6px;top:5px;width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--mut);font-size:22px;display:none}
+.search.has .clr{display:block}
+main{padding:6px 16px 24px}
+h2.sec{font-size:13px;font-weight:700;color:var(--mut);margin:22px 0 10px;text-transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
+.chip .n{font-weight:500;color:var(--mut);font-size:13px}
+.chip[aria-pressed=true] .n{color:inherit;opacity:.8}
+.catgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cat{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;min-height:64px}
+.cat b{display:block;font-size:15px;line-height:1.25}
+.cat span{color:var(--mut);font-size:13px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px 11px 14px;cursor:pointer;text-align:left;width:100%}
+.row:hover{border-color:var(--brand)}
+.row .t{flex:1}
+.row .t b{display:block;font-weight:650;font-size:16px;line-height:1.3}
+.row .t span{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:2px}
+.mini{display:grid;grid-auto-flow:column;grid-auto-columns:27px;gap:3px;flex:none}
+.mini i{font-style:normal;height:30px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;line-height:1}
+.r-g{background:var(--gbg);color:var(--g)}.r-y{background:var(--ybg);color:var(--y)}.r-o{background:var(--obg);color:var(--o)}.r-r{background:var(--rbg);color:var(--r)}.r-u{background:var(--ubg);color:var(--u)}
+.mini i small{display:block;font-size:9px;font-weight:700;margin-top:1px}
+.empty{color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
+.note{background:var(--brand2);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45}
+.warn{background:var(--ybg);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;border-left:4px solid var(--y)}
+.btn{min-height:46px;border-radius:12px;border:0;background:var(--brand);color:var(--onbrand);font-weight:700;padding:0 18px;cursor:pointer;font-size:15px}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.hub{display:block;width:100%;text-align:left;border:0;border-radius:16px;padding:14px 16px;cursor:pointer;background:var(--brand);color:var(--onbrand)}
+.hub b{font-size:17px;display:block}.hub span{font-size:14px;opacity:.9}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:10px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend .ab{width:100%;display:flex;flex-wrap:wrap;gap:4px 12px}.legend .ab span{gap:4px}
+.legend i{width:20px;height:20px;border-radius:6px;display:inline-grid;place-items:center;font-style:normal;font-size:11px;font-weight:800}
+</style>
+<div class="app" id="app">
+  <header class="top" id="top">
+    <div class="brandrow">
+      <div class="logo" aria-hidden="true"><i style="background:var(--g)"></i><i style="background:var(--y)"></i><i style="background:var(--r)"></i><i style="background:var(--brand)"></i></div>
+      <div><h1>Tolera</h1><small id="tagline">Hisztamin · szorbit · fruktóz · gyomor</small></div>
+      <div class="sp"></div>
+      <button class="iconbtn" id="langBtn" aria-label="Nyelv / Language">EN</button>
+      <button class="iconbtn" id="setBtn" aria-label="Beállítások"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+    <div class="search" id="searchBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Keress: alma, E420, Lidl protein puding…" aria-label="Keresés">
+      <button class="clr" id="qClr" aria-label="Törlés">×</button>
+    </div>
+  </header>
+  <main id="view"><p class="empty" id="loading">Adatbázis betöltése…</p></main>
+</div>
+
+<style>
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabbar nav{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.tabbar button{border:0;background:none;cursor:pointer;border-radius:12px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:650;color:var(--mut)}
+.tabbar button svg{width:22px;height:22px}
+.tabbar button[aria-current=page]{color:var(--brand);background:var(--brand2)}
+</style>
+<div class="tabbar"><nav id="tabs">
+  <button data-v="kereses" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-t="tSearch">Keresés</span></button>
+  <button data-v="bongeszes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span data-t="tBrowse">Böngészés</span></button>
+  <button data-v="boltok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg><span data-t="tStores">Boltok</span></button>
+  <button data-v="cimke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-t="tLabel">Címke</span></button>
+  <button data-v="listak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg><span data-t="tLists">Listáim</span></button>
+</nav></div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}
+.sheet.open{display:block;animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(16px);opacity:.4}to{transform:none;opacity:1}}
+.sheet .wrap{max-width:640px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+.shead{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:8px;padding:6px 0 8px}
+.shead .sp{flex:1}
+.kick{color:var(--mut);font-size:13px;font-weight:600;margin:6px 0 2px}
+.dtitle{font-size:clamp(28px,7vw,38px);line-height:1.08;margin:0 0 4px;font-weight:800;text-wrap:balance;letter-spacing:-.01em}
+.alt{color:var(--mut);font-size:15px;margin:0 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 8px}
+.tile{border-radius:16px;padding:12px 12px 13px;border:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-height:108px;overflow:hidden;container-type:inline-size}
+.tile .lb{font-size:13px;font-weight:700;opacity:.9}
+.tile .rt{font-size:19px;font-weight:800;line-height:1.12;display:flex;align-items:flex-start;gap:6px}
+.tile .rt .w{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+@container (max-width:150px){.tile .rt{font-size:16px}.tile .rt i{width:20px;height:20px;font-size:12px}}
+@container (max-width:126px){.tile .rt{font-size:14px}}
+.tile .rt i{flex:none;font-style:normal;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;background:currentColor;margin-top:1px}
+.tile .rt i b{letter-spacing:-.06em}
+.tile .rt i b{color:var(--card)}
+.tile .vl{font-size:13px;line-height:1.35;color:var(--ink);opacity:.85;margin-top:auto}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.acts .chip[aria-pressed=true].blk{background:var(--r);border-color:var(--r);color:#fff}
+.acts .chip[aria-pressed=true].saf{background:var(--g);border-color:var(--g);color:#fff}
+.det{scroll-margin-top:64px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.det h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
+.det p{margin:8px 0 0;font-size:15px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:14px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:550}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.src a{font-size:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:var(--brand)}
+.lvl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650}
+.lvl span{display:inline-flex;gap:2px}.lvl span i{width:7px;height:12px;border-radius:2px;background:var(--line);display:block}
+.lvl span i.on{background:var(--brand)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{font-size:13px;border-radius:8px;background:var(--ubg);padding:3px 9px}
+.srclist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.srclist li{font-size:14px;line-height:1.4}
+.srclist b{display:block}
+.ing{font-size:15px;line-height:1.7}
+.ing mark{background:none;color:inherit;border-bottom:3px solid;padding-bottom:1px;cursor:pointer}
+.ing mark.m-r{border-color:var(--r);background:var(--rbg)}.ing mark.m-o{border-color:var(--o);background:var(--obg)}.ing mark.m-y{border-color:var(--y);background:var(--ybg)}.ing mark.m-g{border-color:var(--g)}.ing mark.m-i{border-color:var(--u);border-bottom-style:dotted}
+table.nut{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.nut td{padding:6px 0;border-bottom:1px solid var(--line)}table.nut td:last-child{text-align:right;font-weight:650;white-space:nowrap}
+.hits{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.hit{display:flex;gap:10px;align-items:flex-start;border:0;background:var(--bg);border-radius:12px;padding:9px 11px;text-align:left;cursor:pointer;width:100%}
+.hit .t{flex:1;font-size:14px}.hit .t b{display:block;font-size:15px}
+.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.field label{font-size:14px;font-weight:650}
+.field textarea,.field input,.field select{width:100%;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px;font-size:16px}
+.field textarea{min-height:150px;resize:vertical}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+.toast.on{opacity:1}
+.alert{border-radius:14px;padding:11px 14px;margin:10px 0 4px;font-size:14px;line-height:1.45;border-left:4px solid var(--r);background:var(--rbg);color:var(--ink)}
+.alert.o{border-color:var(--o);background:var(--obg)}
+.alert b{font-weight:800}
+.ecard{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px}
+.ecard .eh{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.ecard .eh b{font-size:15px;flex:1 1 60%}
+.ecard p{margin:6px 0 0;font-size:14px;line-height:1.45}
+.ecard .lbl{display:block;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;margin-top:8px}
+.ecard .ebtn{margin-top:8px;font-size:13px;font-weight:700;color:var(--brand);background:none;border:0;padding:0;cursor:pointer}
+.watch{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.watchbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:var(--mut)}
+.watchbar .pill{font-weight:700}
+.watchbar button{border:0;background:none;color:var(--brand);font-weight:700;font-size:13px;cursor:pointer;padding:4px}
+.sub{font-size:13px;color:var(--mut)}
+.scanbox{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3;margin:12px 0}
+.scanbox video{width:100%;height:100%;object-fit:cover;display:block}
+.scanline{position:absolute;left:10%;right:10%;top:50%;height:2px;background:var(--r);box-shadow:0 0 8px var(--r)}
+.prow{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 4px 8px}
+.prow .row{border:0}.pctl{display:flex;align-items:center;gap:8px;padding:0 10px}
+.pctl input{width:90px;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:8px;font-size:16px}
+.pimg{width:96px;height:96px;object-fit:contain;border-radius:12px;background:#fff;float:right;margin:0 0 8px 12px}
+.livebar{display:flex;gap:8px;margin:10px 0}.livebar input{flex:1;height:50px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;font-size:16px}
+details.more{margin-top:8px}details.more summary{cursor:pointer;font-weight:650;color:var(--brand);font-size:14px}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="wrap" id="sheetBody"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="analyzer.js"></script>
+<script>
+{
+/* ------------------------------------------------------------------ i18n */
+const S = {
+ hu:{tagline:'Hisztamin · szorbit · fruktóz · laktóz · gyomor · E-számok',ph:'Keress: alma, E420, Lidl protein puding…',tSearch:'Keresés',tBrowse:'Böngészés',tStores:'Boltok',tLabel:'Címke',tLists:'Listáim',
+  loading:'Adatbázis betöltése…',loadErr:'Az adatbázis nem tölthető be. Próbáld újra később.',
+  quick:'Gyors kategóriák',recent:'Legutóbbi keresések',favs:'Kedvencek',freq:'Gyakran megnézett',noRecent:'Még nincs előzmény – írj be egy élelmiszert, összetevőt, E-számot vagy terméket.',
+  results:'Találatok',foods:'Élelmiszerek',adds:'Adalékanyagok',prods:'Bolti termékek',noRes:'Nincs találat erre:',didYou:'Erre gondoltál?',
+  askAI:'Kérdezd Claude-ot (AI-becslés)',analyseIt:'Összetevőlista elemzése',
+  cat:{fruit:'Gyümölcsök',veg:'Zöldségek',meat:'Húsok, húskészítmények',fish:'Halak, tenger gyümölcsei',dairy:'Tejtermékek, sajtok, tojás',bakery:'Kenyerek, péksütemények',grain:'Gabonák, lisztek, tészták',legume:'Hüvelyesek',nut:'Olajos magvak, diófélék',spice:'Fűszerek, gyógynövények',oil:'Olajok, zsiradékok',sweet:'Édesítők, cukrok, édességek',drink:'Italok',sauce:'Szószok, öntetek, konzervek',ready:'Félkész és készételek',additive:'Adalékanyagok, E-számok'},
+  catN:{h:'Hisztamin',s:'Szorbit (poliolok)',f:'Fruktóz',l:'Laktóz',g:'Gyomorkímélőség'},ab:{h:'H',s:'Sz',f:'F',l:'L',g:'Gy'},
+  rw:{g:'JÓ',y:'ÓVATOSAN',o:'KORLÁTOZD',r:'KERÜLENDŐ',u:'NINCS ADAT'},rwG:{g:'KÍMÉLETES',y:'KÖZEPES',o:'TERHELŐ',r:'NAGYON TERHELŐ',u:'NINCS ADAT'},
+  filt:'Szűrés',fNote:'A bekapcsolt szempont szerint narancs, piros vagy ismeretlen tételek elrejtve.',all:'Mind',items:'tétel',
+  stores:'Bolti termékek',storeNote:'Összetevőlisták az Open Food Facts közösségi adatbázisból és bolti webshopokból (lekérve: {d}). A receptúra változhat – vásárláskor mindig ellenőrizd a csomagoláson.',
+  storeAll:'Mind',searchStore:'Szűrés a termékek között…',
+  labelT:'Összetevőlista ellenőrzése',labelIntro:'Másold be vagy fényképezd le egy termék összetevőlistáját – az alkalmazás felismeri a szorbitot és más poliolokat, a fruktózforrásokat, a tejeredetű (laktóztartalmú) összetevőket, az erjesztett és hisztaminszempontból problémás összetevőket, és minden E-számot elmagyaráz.',
+  pName:'Termék neve (nem kötelező)',pIngr:'Összetevők',pFat:'Zsír, g / 100 g (nem kötelező)',pPartial:'Az összetevőlista nem teljes',analyse:'Elemzés',photo:'Fotó a címkéről',photoBusy:'Címke olvasása…',save:'Mentés saját termékként',saved:'Elmentve a Listáim közé',
+  photoNA:'A fotós címkeolvasás ebben a nézetben nem érhető el – másold be az összetevőket.',
+  lists:'Listáim',lFav:'Kedvencek',lSafe:'Biztonságos',lBlock:'Tiltólista',lOwn:'Saját termékek',lHist:'Előzmények',lEmpty:'Ez a lista még üres.',remove:'Eltávolítás',
+  fav:'Kedvenc',safe:'Biztonságos',block:'Tiltólistára',onBlock:'A tiltólistádon van',onSafe:'A biztonságos listádon van',
+  back:'Vissza',detailsT:'Részletek',value:'Mennyiség',basis:'Vonatkozik',certainty:'Bizonyosság',sources:'Források',why:'Miért?',portion:'Tipikus adag',
+  noData:'Nincs megbízhatóan meghatározott adat',excess:'többletfruktóz',fr:'fruktóz',gl:'glükóz',balanced:'a glükóz ≥ fruktóz',est:'becslés',
+  basisW:{raw:'nyers / friss élelmiszer',proc:'feldolgozott termék',juice:'gyümölcslé',dried:'szárított / aszalt',cooked:'főzött',var:'friss és feldolgozott'},
+  lvl:{1:'Tudományos méréssel igazolt',2:'Megbízható adatbázis / jogszabály',3:'Szakmai ajánlás',4:'Korlátozott bizonyíték',5:'Nem kellően tisztázott'},
+  gNote:'Általános tolerálhatósági útmutatás, nem orvosi diagnózis.',hNote:'A hisztamintartalom a frissességtől, tárolástól, érleléstől és erjesztéstől erősen függ.',
+  detected:'Felismert összetevők',ecodes:'E-számok',nut:'Tápérték (100 g)',nutNA:'Nincs megbízható tápértékadat.',dataSrc:'Adatforrás',partial:'Hiányos összetevőlista – zöld minősítést nem adunk.',
+  photoP:'Termékfotó: a forrásoldalon',origIngr:'Eredeti nyelvű összetevőlista',trNote:'Magyar fordítás (az eredeti nyelvű lista alapján).',
+  settings:'Beállítások',lang:'Nyelv',theme:'Megjelenés',tAuto:'Automatikus',tLight:'Világos',tDark:'Sötét',mode:'Fruktóz-értékelés',mFM:'Fruktóz-felszívódási zavar',mHFI:'Örökletes fruktózintolerancia (HFI)',
+  hfiWarn:'HFI esetén a fruktóz, a szacharóz (cukor) és a szorbit szigorú kerülése szükséges. Az alkalmazás fruktóz-értékelése felszívódási zavarra készült – HFI-ben csak a fruktózmentes tételeket jelöljük zöldnek, a többit „nincs adat”-ként. Kövesd orvosod és dietetikusod utasításait.',
+  sync:'Adatmentés',syncOn:'A listáid a fiókodhoz mentve, más eszközön is elérhetők.',syncOff:'A listáid csak ezen az eszközön/böngészőben tárolódnak.',syncPend:'Kapcsolódás a fiókhoz…',
+  legend:'Színkódok',evid:'Bizonyossági szintek',allSrc:'Összes forrás',about:'Fontos tudnivalók',
+  disclaimer:'Az alkalmazás tájékoztató jellegű, nem helyettesíti az orvosi vagy dietetikusi tanácsot, és nem diagnosztizál. Az értékek tájékoztató jellegűek; az egyéni tolerancia nagyon eltérő. A „hisztaminfelszabadító” besorolások tudományosan nem kellően igazoltak – ezeket külön jelöljük. Ahol nincs megbízható szám, azt kiírjuk, nem becsülünk.',
+  baNote:'Balaicza Erika anyagai (balaicza.hu) szakmai ajánlásként szerepelnek; ahol a mért adatok ellentmondanak, ezt jelezzük.',
+  aiT:'AI-becslés',aiWarn:'Ezt Claude becsülte általános tudás alapján, nem ellenőrzött forrásból. Számértéket nem ad. 5. bizonyossági szint – ellenőrizd megbízható forrásban.',aiBusy:'Claude gondolkodik…',aiErr:'Az AI-becslés most nem érhető el.',
+  hub:{s:'Szorbitban / poliolokban gazdag',f:'Fruktózban problémás',h:'Hisztaminszempontból problémás',l:'Laktózban gazdag',g:'Gyomrot megterhelő'},hubSub:'{n} élelmiszer és termék – koppints a listához',
+  tabsR:{r:'Kerülendő',o:'Korlátozd',y:'Óvatosan',g:'Jó'},
+  copy:'Másolás',copied:'Vágólapra másolva',share:'Összefoglaló másolása',myProd:'Saját termék',delete:'Törlés',
+  nutK:{kcal:'Energia (kcal)',fat:'Zsír',satfat:'ebből telített',carbs:'Szénhidrát',sugars:'ebből cukrok',fiber:'Rost',protein:'Fehérje'},
+  unitG:'g',stomachTags:{fat:'zsíros',acid:'savas',spicy:'csípős',insol:'sok oldhatatlan rost',gas:'puffasztó',ferm:'erősen fermentálódó / hashajtó',caff:'koffein',alc:'alkohol',carb:'szénsav',raw:'nyersen nehezebb',lean:'sovány fehérje',cooked:'főzve kímélő',bland:'semleges, kíméletes',sugar:'sok cukor',fried:'sült / olajban sült',sol:'oldható rost'},
+  short:'Tájékoztató jellegű, nem orvosi tanács. Ahol nincs megbízható adat, azt jelezzük – nem becsülünk. Részletek és források: Beállítások.',ownNo:'Még nincs saját terméked – a Címke fülön elemezhetsz és menthetsz.',info:'info'},
+ en:{tagline:'Histamine · sorbitol · fructose · lactose · stomach · E numbers',ph:'Search: apple, E420, Lidl protein pudding…',tSearch:'Search',tBrowse:'Browse',tStores:'Stores',tLabel:'Label',tLists:'My lists',
+  loading:'Loading database…',loadErr:'The database could not be loaded. Please try again later.',
+  quick:'Quick categories',recent:'Recent searches',favs:'Favourites',freq:'Frequently viewed',noRecent:'No history yet – type a food, ingredient, E number or product.',
+  results:'Results',foods:'Foods',adds:'Additives',prods:'Store products',noRes:'No results for:',didYou:'Did you mean?',
+  askAI:'Ask Claude (AI estimate)',analyseIt:'Analyse an ingredient list',
+  cat:{fruit:'Fruit',veg:'Vegetables',meat:'Meat & meat products',fish:'Fish & seafood',dairy:'Dairy, cheese, eggs',bakery:'Bread & bakery',grain:'Grains, flours, pasta',legume:'Legumes',nut:'Nuts & seeds',spice:'Spices & herbs',oil:'Oils & fats',sweet:'Sweeteners, sugars, sweets',drink:'Drinks',sauce:'Sauces, dressings, canned',ready:'Ready & convenience meals',additive:'Additives, E numbers'},
+  catN:{h:'Histamine',s:'Sorbitol (polyols)',f:'Fructose',l:'Lactose',g:'Stomach-friendliness'},ab:{h:'H',s:'So',f:'Fr',l:'La',g:'St'},
+  rw:{g:'GOOD',y:'CAUTION',o:'LIMIT',r:'AVOID',u:'NO DATA'},rwG:{g:'GENTLE',y:'MODERATE',o:'TAXING',r:'HARSH',u:'NO DATA'},
+  filt:'Filter',fNote:'Items rated orange, red or unknown for the selected aspects are hidden.',all:'All',items:'items',
+  stores:'Store products',storeNote:'Ingredient lists from the Open Food Facts community database and store webshops (retrieved {d}). Recipes change – always check the pack when shopping.',
+  storeAll:'All',searchStore:'Filter products…',
+  labelT:'Check an ingredient list',labelIntro:'Paste or photograph a product’s ingredient list – the app recognises sorbitol and other polyols, fructose sources, dairy (lactose) ingredients, fermented and histamine-relevant ingredients, and explains every E number.',
+  pName:'Product name (optional)',pIngr:'Ingredients',pFat:'Fat, g per 100 g (optional)',pPartial:'The ingredient list is incomplete',analyse:'Analyse',photo:'Photo of the label',photoBusy:'Reading the label…',save:'Save as my product',saved:'Saved to My lists',
+  photoNA:'Photo label reading is not available in this view – paste the ingredients instead.',
+  lists:'My lists',lFav:'Favourites',lSafe:'Safe',lBlock:'Blocklist',lOwn:'My products',lHist:'History',lEmpty:'This list is empty.',remove:'Remove',
+  fav:'Favourite',safe:'Safe',block:'Block',onBlock:'On your blocklist',onSafe:'On your safe list',
+  back:'Back',detailsT:'Details',value:'Amount',basis:'Applies to',certainty:'Certainty',sources:'Sources',why:'Why?',portion:'Typical serving',
+  noData:'No reliably determined data',excess:'excess fructose',fr:'fructose',gl:'glucose',balanced:'glucose ≥ fructose',est:'estimate',
+  basisW:{raw:'raw / fresh food',proc:'processed product',juice:'juice',dried:'dried',cooked:'cooked',var:'fresh and processed'},
+  lvl:{1:'Scientifically measured',2:'Reliable database / regulation',3:'Professional recommendation',4:'Limited evidence',5:'Not sufficiently clarified'},
+  gNote:'General tolerability guidance, not a medical diagnosis.',hNote:'Histamine content depends strongly on freshness, storage, ripening and fermentation.',
+  detected:'Recognised ingredients',ecodes:'E numbers',nut:'Nutrition (100 g)',nutNA:'No reliable nutrition data.',dataSrc:'Data source',partial:'Incomplete ingredient list – no green rating given.',
+  photoP:'Product photo: on the source page',origIngr:'Ingredient list in the original language',trNote:'Hungarian translation (from the original-language list).',
+  settings:'Settings',lang:'Language',theme:'Appearance',tAuto:'Automatic',tLight:'Light',tDark:'Dark',mode:'Fructose rating',mFM:'Fructose malabsorption',mHFI:'Hereditary fructose intolerance (HFI)',
+  hfiWarn:'HFI requires strict avoidance of fructose, sucrose (sugar) and sorbitol. The app’s fructose rating is built for malabsorption – in HFI mode only fructose-free items are shown green, all others as “no data”. Follow your doctor’s and dietitian’s instructions.',
+  sync:'Saving',syncOn:'Your lists are saved to your account and available on other devices.',syncOff:'Your lists are stored only on this device/browser.',syncPend:'Connecting to your account…',
+  legend:'Colour codes',evid:'Certainty levels',allSrc:'All sources',about:'Important',
+  disclaimer:'This app is for information only; it does not replace medical or dietetic advice and does not diagnose. Values are indicative; individual tolerance varies widely. “Histamine liberator” labels are not sufficiently proven and are marked separately. Where no reliable number exists we say so instead of estimating.',
+  baNote:'Materials by Dr. Erika Balaicza (balaicza.hu) are included as professional recommendations; where measurements disagree, this is flagged.',
+  aiT:'AI estimate',aiWarn:'Claude estimated this from general knowledge, not from a verified source. No numbers are given. Certainty level 5 – check a reliable source.',aiBusy:'Claude is thinking…',aiErr:'The AI estimate is not available right now.',
+  hub:{s:'Rich in sorbitol / polyols',f:'Problematic for fructose',h:'Problematic for histamine',l:'High in lactose',g:'Hard on the stomach'},hubSub:'{n} foods and products – tap for the list',
+  tabsR:{r:'Avoid',o:'Limit',y:'Caution',g:'Good'},
+  copy:'Copy',copied:'Copied to clipboard',share:'Copy summary',myProd:'My product',delete:'Delete',
+  nutK:{kcal:'Energy (kcal)',fat:'Fat',satfat:'of which saturates',carbs:'Carbohydrate',sugars:'of which sugars',fiber:'Fibre',protein:'Protein'},
+  unitG:'g',stomachTags:{fat:'fatty',acid:'acidic',spicy:'spicy',insol:'high insoluble fibre',gas:'gas-producing',ferm:'highly fermentable / laxative',caff:'caffeine',alc:'alcohol',carb:'carbonated',raw:'harder raw',lean:'lean protein',cooked:'gentle cooked',bland:'bland, gentle',sugar:'high sugar',fried:'fried',sol:'soluble fibre'},
+  short:'For information only, not medical advice. Where no reliable data exists we say so – we do not estimate. Details and sources: Settings.',ownNo:'No products yet – analyse and save one on the Label tab.',info:'info'}
+};
+const CODES = {
+ hND:['Mérések szerint nem mutatható ki (vagy elhanyagolható) hisztamin.','Not detected (or negligible) in measurements.'],
+ hLib:['Mérések szerint alig vagy nem tartalmaz hisztamint, de egyes szakmai listák „hisztaminfelszabadítónak” tartják. Ezt emberi vizsgálatok nem igazolták – egyéni tolerancia dönt.','Little or no histamine measured, but some professional lists call it a “histamine liberator”. Not proven in human studies – individual tolerance decides.'],
+ hTol:['A SIGHI szakmai lista jól tolerálhatónak tartja; mért adat az alkalmazásban nincs.','Rated well tolerated by the SIGHI professional list; no measured data in the app.'],
+ hList:['Szakmai listák kerülendőnek / kockázatosnak tartják; mért hisztaminadat az alkalmazásban nincs.','Professional lists mark it to avoid / risky; no measured histamine data in the app.'],
+ hNoData:['Nincs megbízhatóan meghatározott adat.','No reliably determined data.'],
+ hHigh:['Mérésekkel igazoltan jelentős, erősen ingadozó hisztamintartalom.','Measured significant, highly variable histamine.'],
+ hMod:['Mért hisztamintartalom alacsony–közepes, mintánként ingadozó.','Measured histamine low to moderate, varying between samples.'],
+ hFerm:['Erjesztett / érlelt termék: a hisztamin a mikrobás érés során képződik; az érték érettségtől és tárolástól függően nagyon eltérő.','Fermented / ripened product: histamine forms during microbial ripening; values vary widely with maturity and storage.'],
+ hFreshFish:['Frissen fogott halban általában alacsony; nem megfelelő hűtésnél gyorsan nő (főleg makréla- és heringféléknél).','Usually low in freshly caught fish; rises quickly without proper chilling (especially mackerel and herring types).'],
+ hFreshMeat:['Friss húsban mérések szerint általában nem kimutatható; tárolással, darálással, érleléssel nőhet.','Usually undetectable in fresh meat; may rise with storage, mincing, ageing.'],
+ hDAO:['Az alkohol szakmai ajánlások szerint gátolhatja a hisztaminlebontó DAO enzimet; maga az ital is tartalmazhat hisztamint.','Per professional guidance alcohol may inhibit the histamine-degrading DAO enzyme; the drink itself may contain histamine.'],
+ hConflict:['A mérési eredmények ellentmondásosak.','Measurement results conflict.'],hFermND:['Erjesztett, de mérten alacsony.','Fermented but measured low.'],
+ hFruit:['A gyümölcstől függ.','Depends on the fruit.'],hNoRel:['Hisztamin szempontból nem ismert releváns hatása.','No known relevance to histamine.'],
+ sNone:['Nem ismert jelentős szorbit- vagy poliolforrás.','Not a known significant sorbitol or polyol source.'],
+ sMonLow:['A Monash szerint alacsony FODMAP-tartalmú (poliolban is).','Low FODMAP per Monash (including polyols).'],
+ sAnimal:['Állati eredetű – szorbitot nem tartalmaz.','Animal product – contains no sorbitol.'],
+ sNoData:['Nincs megbízhatóan meghatározott adat.','No reliably determined data.'],
+ sHigh:['Jelentős szorbitforrás.','Significant sorbitol source.'],sMod:['Kis–közepes szorbittartalom; nagyobb adagban problémás lehet.','Small to moderate sorbitol; may be a problem in larger portions.'],
+ sMannitol:['Mannitot (szintén rosszul felszívódó poliolt) tartalmaz.','Contains mannitol (also a poorly absorbed polyol).'],
+ sPerseitol:['Perszeitolt tartalmaz – hatása kevéssé ismert.','Contains perseitol – its effect is poorly known.'],
+ sAdded:['Hozzáadott poliol (édesítőszer).','Added polyol (sweetener).'],sCheck:['Termékfüggő – nézd meg a címkét (poliol lehet benne).','Product-dependent – check the label (may contain polyols).'],
+ sFruit:['A gyümölcstől függ.','Depends on the fruit.'],sPolyol:['Rosszul felszívódó poliol.','Poorly absorbed polyol.'],sErythritol:['Jobban tűrhető poliol.','Better tolerated polyol.'],
+ sGlycerol:['Nem FODMAP-poliol.','Not a FODMAP polyol.'],sNotPolyol:['Nem poliol.','Not a polyol.'],sNotSorbitol:['NEM szorbit.','NOT sorbitol.'],
+ fNone:['Nem tartalmaz, vagy csak elhanyagolható mennyiségű fruktózt.','Contains no or negligible fructose.'],
+ fVegLow:['A zöldségek fruktóztartalma általában alacsony, elhanyagolható (TUM klinikai útmutató).','Vegetables are generally low in fructose, negligible (TUM clinical guide).'],
+ fAnimal:['Állati eredetű – fruktózt nem tartalmaz.','Animal product – contains no fructose.'],
+ fNoData:['Nincs megbízhatóan meghatározott adat.','No reliably determined data.'],
+ fFructan:['Fruktánokat (fruktózláncokat) tartalmaz – nem szabad fruktóz, de sok érzékenynél panaszt okoz.','Contains fructans (fructose chains) – not free fructose, but troublesome for many sensitive people.'],
+ fExcess:['Több fruktózt tartalmaz, mint glükózt (többletfruktóz) – felszívódási zavarnál gyakran panaszt okoz.','Contains more fructose than glucose (excess fructose) – often troublesome in malabsorption.'],
+ fBal:['A glükóz legalább annyi, mint a fruktóz – ez segíti a fruktóz felszívódását.','Glucose at least equals fructose – this helps fructose absorption.'],
+ fHighTot:['Az arány kiegyenlített, de az összes fruktóz magas – nagy adagban terhelő.','Balanced ratio but high total fructose – burdensome in large servings.'],
+ fConflict:['A források eltérnek.','Sources disagree.'],fDried:['Aszalt gyümölcs – koncentrált fruktóz.','Dried fruit – concentrated fructose.'],
+ fMonLow:['A Monash szerint alacsony FODMAP-tartalmú.','Low FODMAP per Monash.'],
+ fSucrose:['Szacharóz (1:1 glükóz–fruktóz) – mérsékelt mennyiségben általában tolerálható.','Sucrose (1:1 glucose–fructose) – usually tolerated in moderate amounts.'],
+ fOtherFodmap:['Szabad fruktózban nem jelentős; más FODMAP miatt puffaszthat.','Not significant in free fructose; may cause gas due to other FODMAPs.'],
+ fGlucoseGal:['Fruktózt nem tartalmaz.','Contains no fructose.'],fCheck:['Termékfüggő – nézd meg a címkét.','Product-dependent – check the label.'],
+ fGlucose:['Fruktózt nem tartalmaz.','Contains no fructose.'],fPure:['Tiszta fruktóz.','Pure fructose.'],
+ fSyrupGF:['Glükóz túlsúlyú szirup.','Glucose-predominant syrup.'],fSyrupFG:['Fruktóz túlsúlyú szirup.','Fructose-predominant syrup.'],
+ fSorbitolWorse:['A szorbit ronthatja a fruktóz felszívódását.','Sorbitol may impair fructose absorption.'],
+ lNone:['Nem tejtermék – laktózt nem tartalmaz (laktóz csak a tejben és a tejből készült termékekben van).','Not dairy – contains no lactose (lactose only occurs in milk and products made from it).'],
+ lAnimal:['Nem tejtermék – laktózt természetesen nem tartalmaz.','Not dairy – naturally contains no lactose.'],
+ lFree:['Gyakorlatilag laktózmentes (≤0,1 g/100 g).','Practically lactose-free (≤0.1 g/100 g).'],
+ lLow:['Kevés laktóz – egy szokásos adag a legtöbb laktózérzékenynél nem okoz panaszt.','Little lactose – a typical serving does not bother most lactose-intolerant people.'],
+ lMod:['Mérsékelt laktóztartalom – egy szokásos adag már panaszt okozhat; kisebb adag vagy laktázenzim segíthet.','Moderate lactose – a typical serving may cause symptoms; a smaller portion or lactase enzyme may help.'],
+ lHigh:['Sok laktóz – egy szokásos adag is gyakran panaszt okoz; laktózmentes változat ajánlott.','High lactose – a typical serving often causes symptoms; a lactose-free version is recommended.'],
+ lMilk:['Tejjel vagy tejtermékkel készül – a laktóztartalom receptfüggő.','Made with milk or dairy – lactose depends on the recipe.'],
+ lHidden:['Feldolgozott termék: tejpor, laktóz vagy savó lehet benne – nézd meg az összetevőlistát.','Processed product: may contain milk powder, lactose or whey – check the ingredient list.'],
+ lCheck:['Általában nem tartalmaz tejet, de termékfüggő – nézd meg a címkét.','Usually contains no milk, but product-dependent – check the label.'],
+ lNotLactose:['Nem laktóz.','Not lactose.'],
+ lNoData:['Nincs megbízhatóan meghatározott adat.','No reliably determined data.']
+};
+Object.assign(S.hu, {
+  watchT:'Mire figyeljen az alkalmazás?', watchIntro:'Kapcsold be azokat a szempontokat, amelyek rád vonatkoznak. A kikapcsoltak eltűnnek a jelölésekből és listákból, és nem kapsz rájuk figyelmeztetést.',
+  watchE:'E-számok (adalékanyagok)', watchMin:'Legalább egy szempont maradjon bekapcsolva.', watching:'Figyelt szempontok:', change:'Módosítás',
+  alertR:'Kerülendő a figyelt szempontjaid alapján:', alertO:'Csak kis mennyiségben, óvatosan:', alertE:'Figyelmeztetéssel érintett adalékanyag:',
+  eT:'E-számok és adalékanyagok', eWhat:'Mi ez?', eRisk:'Ismert vagy vitatott hatások', eNone:'Ebben az összetevőlistában nem találtunk E-számot vagy név szerint felismert adalékanyagot.',
+  eUnknown:'Ez az E-szám nincs az alkalmazás adatbázisában – nézz utána az EU élelmiszer-adalékanyag adatbázisában.', eOpen:'Adatlap ›', eByName:'névvel feltüntetve',
+  eRl:{0:'Nincs külön figyelmeztetés',1:'Érzékenyeknek / korlátozott adat',2:'Hivatalos figyelmeztetés / vitatott',3:'Az EU-ban betiltva'}, eRlS:{0:'RENDBEN',1:'ÓVATOSAN',2:'FIGYELJ',3:'TILTOTT'},
+  eTile:'E-számok', eCount:'{n} db', eNoneS:'NINCS', eWarnN:'{n} figyelmeztetéssel', eLegend:'E-számok jelölése',
+  lShort:{lNone:'nem tejtermék',lAnimal:'nem tejtermék',lCheck:'nézd meg a címkét',lMilk:'receptfüggő',lHidden:'rejtett forrás lehet',lNotLactose:'nem laktóz'},
+  lNote:'A laktóz mennyisége tejtermékenként nagyon eltér: az érlelt sajtok gyakorlatilag laktózmentesek, a tej és a fagylalt sokat tartalmaz. Az EFSA szerint a laktózérzékenyek többsége egyszerre 12 g-ot panasz nélkül elfogyaszt, egyeseknél 6 g alatt is jelentkezik tünet; az IQWiG szerint napi kb. 24 g több részletben általában tűrhető.',
+  lGrade:'Laktóz-besorolás (az alkalmazás saját, adagalapú skálája): egy szokásos adagban ≤0,5 g zöld, ≤3 g sárga, ≤6 g narancs, >6 g piros.',
+  oNote:'A narancs jelölés a sárga és a piros között van: jelentős mennyiség, csak kis adagban vagy ritkán.',
+  pLac:'Laktóz', plateLac:'Laktóz összesen'
+});
+Object.assign(S.en, {
+  watchT:'What should the app watch for?', watchIntro:'Switch on the aspects that apply to you. Switched-off ones disappear from ratings and lists, and you get no warnings for them.',
+  watchE:'E numbers (additives)', watchMin:'Keep at least one aspect switched on.', watching:'Watching:', change:'Change',
+  alertR:'Avoid, based on what you watch:', alertO:'Only small amounts, with care:', alertE:'Additive with a warning:',
+  eT:'E numbers and additives', eWhat:'What is it?', eRisk:'Known or debated effects', eNone:'No E numbers or additives named in words were found in this ingredient list.',
+  eUnknown:'This E number is not in the app’s database – look it up in the EU food additives database.', eOpen:'Details ›', eByName:'listed by name',
+  eRl:{0:'No specific warning',1:'For sensitive people / limited data',2:'Official warning / debated',3:'Banned in the EU'}, eRlS:{0:'OK',1:'CAUTION',2:'WATCH',3:'BANNED'},
+  eTile:'E numbers', eCount:'{n}', eNoneS:'NONE', eWarnN:'{n} with a warning', eLegend:'E number markings',
+  lShort:{lNone:'not dairy',lAnimal:'not dairy',lCheck:'check the label',lMilk:'recipe-dependent',lHidden:'may hide dairy',lNotLactose:'not lactose'},
+  lNote:'Lactose varies widely between dairy foods: aged cheeses are practically lactose-free, milk and ice cream contain a lot. Per EFSA most lactose-intolerant people tolerate 12 g at once, some have symptoms below 6 g; per IQWiG about 24 g a day spread out is usually tolerated.',
+  lGrade:'Lactose grading (the app’s own serving-based scale): per typical serving ≤0.5 g green, ≤3 g yellow, ≤6 g orange, >6 g red.',
+  oNote:'Orange sits between yellow and red: a significant amount – only small portions or occasionally.',
+  pLac:'Lactose', plateLac:'Lactose total'
+});
+let lang = 'hu';
+const T = k => (S[lang][k] !== undefined ? S[lang][k] : S.hu[k]);
+const L = o => (o ? (typeof o === 'string' ? o : (o[lang] || o.hu || '')) : '');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = x => lang === 'hu' ? String(x).replace('.', ',') : String(x);
+const SYM = {g:'✓',y:'!',o:'!!',r:'✕',u:'?'};
+const ALLCATS = ['h','s','f','l','g'];
+let CATS = ALLCATS.slice();
+const RL = {0:'g',1:'y',2:'o',3:'r'};
+function applyWatch() { const w = st.watch || {}; CATS = ALLCATS.filter(c => w[c] !== false); if (!CATS.length) CATS = ALLCATS.slice(); }
+function watchE() { return !st.watch || st.watch.e !== false; }
+
+/* ------------------------------------------------------------------ state */
+const KEY = 'tolera.v1';
+let st = {lang:'hu',theme:'auto',mode:'fm',fav:[],safe:[],block:[],recent:[],views:{},own:[],plate:[],cache:{},huOnly:true,usda:'',watch:{h:true,s:true,f:true,l:true,g:true,e:true}};
+try { const raw = localStorage.getItem(KEY); if (raw) st = Object.assign(st, JSON.parse(raw)); } catch (e) {}
+applyWatch();
+lang = st.lang === 'en' ? 'en' : 'hu';
+let DB = null, byId = {}, sync = {db:null, uid:null, status:'off', pending:null, busy:false};
+let sample = null, sampleImages = false;
+const viewerTheme = document.documentElement.getAttribute('data-theme');
+
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  if (sync.db && sync.uid) { clearTimeout(sync.pending); sync.pending = setTimeout(pushRemote, 1200); }
+}
+async function pushRemote() {
+  if (sync.busy) { sync.pending = setTimeout(pushRemote, 800); return; }
+  sync.busy = true;
+  try { const copy = JSON.parse(JSON.stringify(st)); delete copy.cache; await sync.db.doc('data/users/' + sync.uid + '/state').set(copy); sync.status = 'on'; }
+  catch (e) { if (e && e.code === 'unavailable') setTimeout(pushRemote, 1500 + Math.random() * 1000); else sync.status = 'off'; }
+  sync.busy = false;
+}
+function uniq(a) { return Array.from(new Set(a)); }
+async function connect() {
+  for (let i = 0; i < 60 && !(window.claude && window.claude.use); i++) await new Promise(r => setTimeout(r, 100));
+  if (!window.claude || !window.claude.use) return;
+  sync.status = 'pend';
+  try {
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    const uid = user ? await user.id() : null;
+    if (db && uid) {
+      sync.db = db; sync.uid = uid;
+      const snap = await db.doc('data/users/' + uid + '/state').get();
+      if (snap.exists) {
+        const r = snap.data() || {};
+        ['fav','safe','block'].forEach(k => { st[k] = uniq([].concat(r[k] || [], st[k] || [])); });
+        st.recent = uniq([].concat(st.recent || [], r.recent || [])).slice(0, 12);
+        st.views = Object.assign({}, r.views || {}, st.views || {});
+        if (!st.plate.length && Array.isArray(r.plate)) st.plate = r.plate;
+        if (r.usda && !st.usda) st.usda = r.usda;
+        const ownIds = new Set((st.own || []).map(o => o.id));
+        st.own = (st.own || []).concat((r.own || []).filter(o => !ownIds.has(o.id)));
+        if (r.lang && !localStorage.getItem(KEY)) st.lang = r.lang;
+      }
+      sync.status = 'on'; persist(); refresh();
+    } else sync.status = 'off';
+  } catch (e) { sync.status = 'off'; }
+  try {
+    const s = await claude.use('sample');
+    if (s) { sample = s; try { const lim = await s.limits(); sampleImages = !!(lim && lim.images); } catch (e) { sampleImages = false; } refresh(); }
+  } catch (e) {}
+}
+
+/* ------------------------------------------------------------------ theme & language */
+function applyTheme() {
+  const r = document.documentElement;
+  if (st.theme === 'light' || st.theme === 'dark') r.setAttribute('data-theme', st.theme);
+  else if (viewerTheme) r.setAttribute('data-theme', viewerTheme); else r.removeAttribute('data-theme');
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.getElementById('tagline').textContent = T('tagline');
+  document.getElementById('q').placeholder = T('ph');
+  document.getElementById('langBtn').textContent = lang === 'hu' ? 'EN' : 'HU';
+  document.getElementById('setBtn').setAttribute('aria-label', T('settings'));
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); });
+}
+
+/* ------------------------------------------------------------------ search */
+const normQ = s => ToleraAnalyser.norm(String(s || '')).replace(/\be[\s-]+(\d{3})/g, 'e$1').replace(/[^a-z0-9]+/g, ' ').trim();
+let INDEX = [];
+function buildIndex() {
+  INDEX = [];
+  DB.foods.forEach(f => {
+    const words = [f.n.hu, f.n.en, f.code || ''].concat(f.syn || []);
+    INDEX.push({ id: f.id, kind: f.cat === 'additive' ? 'add' : 'food', toks: tokens(words.join(' ')), name: normQ(f.n.hu + ' ' + f.n.en), extra: [] });
+  });
+  DB.products.forEach(p => {
+    const words = [p.store, p.brand, p.n.hu, p.n.en, p.ean || ''];
+    INDEX.push({ id: p.id, kind: 'prod', toks: tokens(words.join(' ')), name: normQ(p.n.hu + ' ' + p.brand), extra: tokens(p.ingr + ' ' + (p.ingr_hu || '')) });
+  });
+}
+function tokens(s) { return uniq(normQ(s).split(' ').filter(Boolean)); }
+function lev(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  const m = a.length, n = b.length; let prev = Array.from({length: n + 1}, (_, i) => i), cur;
+  for (let i = 1; i <= m; i++) { cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+  return prev[n];
+}
+function tokScore(q, toks, fuzzy) {
+  let best = 0;
+  for (const t of toks) {
+    let s = 0;
+    if (t === q) s = 100; else if (t.startsWith(q)) s = 80 - Math.min(20, t.length - q.length); else if (q.length >= 3 && t.includes(q)) s = 55;
+    else if (fuzzy && q.length >= 4) { const d = lev(q, t.slice(0, Math.max(q.length, Math.min(t.length, q.length + 1)))); const d2 = lev(q, t); const dd = Math.min(d, d2); if (dd === 1) s = 45; else if (dd === 2 && q.length >= 7) s = 30; }
+    if (s > best) best = s; if (best === 100) break;
+  }
+  return best;
+}
+function search(q) {
+  const qt = tokens(q); if (!qt.length) return [];
+  const out = [];
+  for (const it of INDEX) {
+    let sc = 0, hit = 0;
+    for (const t of qt) {
+      let s = tokScore(t, it.toks, !/^e\d{3}/.test(t));
+      if (!s && it.extra.length && t.length >= 4) s = tokScore(t, it.extra, false) * 0.5;
+      if (s) { hit++; sc += s; }
+    }
+    const need = qt.length <= 2 ? qt.length : Math.ceil(qt.length * 0.6);
+    if (hit >= need) out.push({ it, sc: sc + (hit * 10) + (it.name.startsWith(qt[0]) ? 15 : 0) + Math.min(20, (st.views[it.id] || 0) * 2) });
+  }
+  out.sort((a, b) => b.sc - a.sc);
+  return out.map(o => o.it);
+}
+function suggestions(q) {
+  const t = normQ(q); if (t.length < 3) return [];
+  const sc = [];
+  for (const it of INDEX) { if (it.kind === 'prod') continue; let best = 9; for (const w of it.toks) { const d = lev(t, w); if (d < best) best = d; } if (best <= Math.max(1, Math.floor(t.length / 4))) sc.push([best, it]); }
+  sc.sort((a, b) => a[0] - b[0]); return sc.slice(0, 5).map(x => x[1]);
+}
+const HUBS = [
+  { cat: 's', keys: ['szorbit','sorbitol','sorbit','szorbitol','e420','poliol','polyol','cukoralkohol','mannit','mannitol','xilit','xylitol','maltit','maltitol'] },
+  { cat: 'f', keys: ['fruktoz','fructose','fruktose','gyumolcscukor','fruktozintolerancia','fruktan','fructan'] },
+  { cat: 'h', keys: ['hisztamin','histamine','histamin','hisztaminintolerancia'] },
+  { cat: 'l', keys: ['laktoz','lactose','laktose','tejcukor','laktozerzekeny','laktozintolerancia','tejerzekeny'] },
+  { cat: 'g', keys: ['gyomor','gyomorkimelo','stomach','gastric','gastritis','reflux'] }
+];
+function hubFor(q) { const t = normQ(q); if (t.length < 4) return null; return HUBS.find(h => h.keys.some(k => k.startsWith(t) || t.startsWith(k))) || null; }
+
+/* ------------------------------------------------------------------ ratings */
+const prodCache = {};
+function rateProduct(p) {
+  if (prodCache[p.id]) return prodCache[p.id];
+  const a = ToleraAnalyser.analyse([p.ingr, p.ingr_hu].filter(Boolean).join(' | '), { partial: p.partial, fat: p.nut && p.nut.fat, sugars: p.nut && p.nut.sugars });
+  const O = ToleraAnalyser.ORDER;
+  if (p.ov) Object.keys(p.ov).forEach(c => { a.cats[c].r = p.ov[c].r; a.cats[c].why.unshift({ r: p.ov[c].r, lab: { hu: 'Szakértői korrekció', en: 'Expert adjustment' }, why: p.ov[c].t }); });
+  ALLCATS.forEach(c => a.cats[c].why.sort((x, y) => (O[y.r] || 0) - (O[x.r] || 0)));
+  return (prodCache[p.id] = a);
+}
+function ratingsOf(item) {
+  const pick = a => ({ h: a.cats.h.r, s: a.cats.s.r, f: hfi(a.cats.f.r, null), l: a.cats.l ? a.cats.l.r : 'u', g: a.cats.g.r });
+  if (item.kind === 'prod' || item.store) return pick(rateProduct(item));
+  if (item.own) return pick(item.res);
+  return { h: item.h.r, s: item.s.r, f: hfi(item.f.r, item.f), l: item.l ? item.l.r : 'u', g: item.g.r };
+}
+function hfi(r, f) {
+  if (st.mode !== 'hfi') return r;
+  if (f && ['fAnimal', 'fGlucose', 'fGlucoseGal'].includes(f.c)) return 'g';
+  return r === 'g' ? 'u' : (r === 'u' ? 'u' : 'r');
+}
+function miniHTML(rt) {
+  const ab = T('ab');
+  return '<span class="mini" aria-hidden="true">' + CATS.map(c => '<i class="r-' + rt[c] + '">' + ab[c] + '<small>' + SYM[rt[c]] + '</small></i>').join('') + '</span>';
+}
+function srLabel(rt) { const n = T('catN'); return CATS.map(c => n[c] + ': ' + word(c, rt[c])).join(', '); }
+function word(c, r) { return (c === 'g' ? T('rwG') : T('rw'))[r]; }
+function rowHTML(item) {
+  const rt = ratingsOf(item);
+  let sub;
+  if (item.store) sub = (String(item.brand).toLowerCase() === String(item.store).toLowerCase() ? '' : esc(item.brand) + ' · ') + esc(item.store) + (item.qty ? ' · ' + esc(item.qty) : '');
+  else if (item.own) sub = T('myProd');
+  else sub = esc(T('cat')[item.cat] || '') + (item.code ? ' · ' + esc(item.code) : '');
+  const flag = st.block.includes(item.id) ? ' · <b style="color:var(--r)">' + esc(T('onBlock')) + '</b>' : (st.safe.includes(item.id) ? ' · <b style="color:var(--g)">' + esc(T('onSafe')) + '</b>' : '');
+  return '<button class="row" data-open="' + esc(item.id) + '" aria-label="' + esc(L(item.n) + '. ' + srLabel(rt)) + '"><span class="t"><b>' + esc(L(item.n)) + '</b><span>' + sub + flag + '</span></span>' + miniHTML(rt) + '</button>';
+}
+function legendHTML() {
+  const rw = T('rw');
+  return '<div class="legend">' + ['g','y','o','r','u'].map(r => '<span><i class="r-' + r + '">' + SYM[r] + '</i>' + esc(rw[r]) + '</span>').join('') + '<span class="ab">' + CATS.map(c => '<span><b>' + T('ab')[c] + '</b> ' + esc(T('catN')[c]) + '</span>').join('') + '</span></div>';
+}
+
+/* ------------------------------------------------------------------ views */
+const view = document.getElementById('view');
+let current = 'kereses', browseCat = null, browseFilt = {}, storeSel = 'all', storeQ = '', listTab = 'plate', hubState = null;
+function go(v) { current = v; document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.v === v ? 'page' : 'false')); try { history.replaceState(null, '', '#' + v); } catch (e) {} document.getElementById('searchBox').style.display = v === 'kereses' ? '' : 'none'; refresh(); window.scrollTo(0, 0); }
+function refresh() {
+  if (!DB) return;
+  if (current === 'kereses') renderHome(); else if (current === 'bongeszes') renderBrowse(); else if (current === 'boltok') renderStores(); else if (current === 'cimke') renderLabel(); else renderLists();
+}
+function renderHome() {
+  const q = document.getElementById('q').value.trim();
+  document.getElementById('searchBox').classList.toggle('has', !!q);
+  if (!q) {
+    const cats = Object.keys(T('cat'));
+    const favs = st.fav.map(id => byId[id]).filter(Boolean).slice(0, 6);
+    const freq = Object.entries(st.views).sort((a, b) => b[1] - a[1]).map(e => byId[e[0]]).filter(Boolean).filter(x => !st.fav.includes(x.id)).slice(0, 5);
+    view.innerHTML =
+      '<div class="note" style="margin-top:8px;font-size:13px">' + esc(T('short')) + '</div>' + legendHTML() + watchBarHTML() +
+      (st.mode === 'hfi' ? '<div class="warn" style="margin-top:12px">' + esc(T('hfiWarn')) + '</div>' : '') +
+      '<h2 class="sec">' + esc(T('recent')) + '</h2>' +
+      (st.recent.length ? '<div class="chips">' + st.recent.slice(0, 10).map(r => '<button class="chip" data-q="' + esc(r) + '">' + esc(r) + '</button>').join('') + '</div>' : '<p class="empty">' + esc(T('noRecent')) + '</p>') +
+      (favs.length ? '<h2 class="sec">' + esc(T('favs')) + '</h2><div class="list">' + favs.map(rowHTML).join('') + '</div>' : '') +
+      (freq.length ? '<h2 class="sec">' + esc(T('freq')) + '</h2><div class="list">' + freq.map(rowHTML).join('') + '</div>' : '') +
+      '<h2 class="sec">' + esc(T('quick')) + '</h2><div class="catgrid">' + cats.map(c => '<button class="cat" data-cat="' + c + '"><b>' + esc(T('cat')[c]) + '</b><span>' + DB.foods.filter(f => f.cat === c).length + ' ' + esc(T('items')) + '</span></button>').join('') + '</div>';
+    return;
+  }
+  const res = search(q);
+  const hub = hubFor(q);
+  const foods = res.filter(r => r.kind === 'food').map(r => byId[r.id]);
+  const adds = res.filter(r => r.kind === 'add').map(r => byId[r.id]);
+  const prods = res.filter(r => r.kind === 'prod').map(r => byId[r.id]);
+  let h = '';
+  if (hub && CATS.includes(hub.cat)) { const n = hubItems(hub.cat).length; h += '<div style="margin-top:8px"><button class="hub" data-hub="' + hub.cat + '"><b>' + esc(T('hub')[hub.cat]) + '</b><span>' + esc(T('hubSub').replace('{n}', n)) + '</span></button></div>'; }
+  const sect = (title, arr) => arr.length ? '<h2 class="sec">' + esc(title) + ' · ' + arr.length + '</h2><div class="list">' + arr.slice(0, 40).map(rowHTML).join('') + '</div>' : '';
+  h += sect(T('foods'), foods) + sect(T('adds'), adds) + sect(T('prods'), prods);
+  if (!res.length) {
+    const sg = suggestions(q);
+    h += '<p class="empty" style="margin-top:12px">' + esc(T('noRes')) + ' <b>' + esc(q) + '</b></p>';
+    if (sg.length) h += '<h2 class="sec">' + esc(T('didYou')) + '</h2><div class="list">' + sg.map(s => rowHTML(byId[s.id])).join('') + '</div>';
+  }
+  const isEan = /^\d{8,14}$/.test(q.replace(/\s/g, ''));
+  h += '<div class="acts" style="margin-top:16px">' + (isEan ? '<button class="btn" data-ean="' + esc(q.replace(/\s/g, '')) + '">' + esc(T('eanQ')) + '</button>' : '') +
+    (q.length >= 3 && !isEan ? '<button class="btn' + (res.length < 4 ? '' : ' sec') + '" data-live="' + esc(q) + '">' + esc(T('onlineQ')) + '</button>' : '') +
+    (res.length < 4 && sample ? '<button class="btn sec" data-ai="' + esc(q) + '">' + esc(T('askAI')) + '</button>' : '') +
+    (res.length < 4 ? '<button class="btn sec" data-go="cimke">' + esc(T('analyseIt')) + '</button>' : '') + '</div>';
+  view.innerHTML = h;
+}
+function hubItems(cat) {
+  return DB.foods.concat(DB.products).filter(x => { const r = ratingsOf(x)[cat]; return r === 'r' || r === 'o'; });
+}
+function watchBarHTML() {
+  const ab = T('catN');
+  return '<div class="watchbar"><span>' + esc(T('watching')) + '</span>' + CATS.map(c => '<span class="pill r-u">' + esc(ab[c]) + '</span>').join('') + (watchE() ? '<span class="pill r-u">' + esc(T('eTile')) + '</span>' : '') + '<button data-opensettings>' + esc(T('change')) + ' ›</button></div>';
+}
+function openHub(cat) {
+  hubState = { cat, r: 'r' };
+  renderHub();
+}
+function renderHub() {
+  const { cat, r } = hubState;
+  const items = DB.foods.concat(DB.products).filter(x => ratingsOf(x)[cat] === r).sort((a, b) => L(a.n).localeCompare(L(b.n), lang));
+  const body = '<div class="shead"><button class="iconbtn" data-close>‹ ' + esc(T('back')) + '</button></div>' +
+    '<p class="kick">' + esc(T('catN')[cat]) + '</p><h2 class="dtitle">' + esc(T('hub')[cat]) + '</h2>' +
+    '<div class="chips" style="margin:12px 0">' + ['r', 'o', 'y', 'g'].map(x => '<button class="chip" data-hubr="' + x + '" aria-pressed="' + (x === r) + '">' + esc(T('tabsR')[x]) + '</button>').join('') + '</div>' +
+    '<div class="list">' + items.map(rowHTML).join('') + '</div>';
+  openSheet(body);
+}
+function renderBrowse() {
+  const cats = Object.keys(T('cat'));
+  if (!browseCat) {
+    view.innerHTML = '<h2 class="sec">' + esc(T('tBrowse')) + '</h2><div class="catgrid">' + cats.map(c => '<button class="cat" data-cat="' + c + '"><b>' + esc(T('cat')[c]) + '</b><span>' + DB.foods.filter(f => f.cat === c).length + ' ' + esc(T('items')) + '</span></button>').join('') + '</div>' + legendHTML();
+    return;
+  }
+  let items = DB.foods.filter(f => f.cat === browseCat);
+  CATS.forEach(c => { if (browseFilt[c]) items = items.filter(f => { const r = ratingsOf(f)[c]; return r === 'g' || r === 'y'; }); });
+  items.sort((a, b) => L(a.n).localeCompare(L(b.n), lang));
+  view.innerHTML = '<div class="acts" style="margin-top:8px"><button class="chip" data-cat="">‹ ' + esc(T('tBrowse')) + '</button></div>' +
+    '<h2 class="dtitle" style="font-size:28px;margin-top:8px">' + esc(T('cat')[browseCat]) + '</h2>' +
+    '<h2 class="sec">' + esc(T('filt')) + '</h2><div class="chips">' + CATS.map(c => '<button class="chip" data-filt="' + c + '" aria-pressed="' + !!browseFilt[c] + '">' + esc(T('catN')[c]) + '</button>').join('') + '</div>' +
+    '<p class="sub">' + esc(T('fNote')) + '</p>' +
+    '<div class="list" style="margin-top:10px">' + (items.length ? items.map(rowHTML).join('') : '<p class="empty">' + esc(T('lEmpty')) + '</p>') + '</div>';
+}
+function renderStores() {
+  const stores = ['all', 'Lidl', 'SPAR', 'ALDI'];
+  const sel = p => storeSel === 'all' || p.store === storeSel;
+  let items = DB.products.filter(sel);
+  if (live.q && !live.res.length) { const hits = new Set(search(live.q).map(r => r.id)); items = items.filter(p => hits.has(p.id)); }
+  const cached = Object.values(st.cache || {}).filter(sel).sort((a, b) => (b.t || 0) - (a.t || 0)).slice(0, 30).map(p => byId[p.id] || p);
+  const liveItems = live.res.map(id => byId[id]).filter(Boolean);
+  view.innerHTML = '<h2 class="sec">' + esc(T('liveT')) + '</h2>' +
+    (!navigator.onLine ? '<p class="warn">' + esc(T('offline')) + '</p>' : '') +
+    '<form class="livebar" id="liveForm"><input id="liveQ" type="search" enterkeyhint="search" placeholder="' + esc(T('livePh')) + '" value="' + esc(live.q) + '" aria-label="' + esc(T('livePh')) + '"><button class="btn" type="submit">' + esc(T('liveBtn')) + '</button></form>' +
+    '<div class="chips">' + stores.map(x => '<button class="chip" data-store="' + x + '" aria-pressed="' + (storeSel === x) + '">' + esc(x === 'all' ? T('storeAll') : x) + '</button>').join('') +
+    '<button class="chip" data-huonly aria-pressed="' + (st.huOnly !== false) + '">' + esc(T('huOnly')) + '</button></div>' +
+    '<div class="acts"><button class="btn sec" data-scan>▦ ' + esc(T('scan')) + '</button></div>' +
+    '<p class="sub">' + esc(T('liveIntro')) + '</p>' +
+    (live.busy && !liveItems.length ? '<p class="empty">' + esc(T('liveBusy')) + '</p>' : '') +
+    (live.msg ? '<p class="warn">' + esc(live.msg) + '</p>' : '') +
+    (liveItems.length ? '<h2 class="sec">' + esc(T('results')) + ' · ' + liveItems.length + (live.count > liveItems.length ? ' / ' + live.count : '') + '</h2><div class="list">' + liveItems.map(rowHTML).join('') + '</div>' +
+      (live.count > liveItems.length ? '<div class="acts"><button class="btn sec" data-more ' + (live.busy ? 'disabled' : '') + '>' + esc(live.busy ? T('liveBusy') : T('more')) + '</button></div>' : '') : '') +
+    (cached.length ? '<h2 class="sec">' + esc(T('cachedT')) + '</h2><div class="list">' + cached.map(rowHTML).join('') + '</div>' : '') +
+    '<h2 class="sec">' + esc(T('curated')) + ' · ' + items.length + '</h2><p class="sub">' + esc(T('storeNote').replace('{d}', DB.version)) + '</p>' +
+    '<div class="list">' + items.map(rowHTML).join('') + '</div>';
+  document.getElementById('liveForm').addEventListener('submit', e => { e.preventDefault(); live.q = document.getElementById('liveQ').value; document.getElementById('liveQ').blur(); runLive(1); });
+}
+let labelDraft = { name: '', ingr: '', fat: '', partial: false };
+function renderLabel() {
+  view.innerHTML = '<h2 class="dtitle" style="font-size:28px;margin-top:10px">' + esc(T('labelT')) + '</h2><p class="sub" style="font-size:15px">' + esc(T('labelIntro')) + '</p>' +
+    '<div class="acts"><label class="btn" style="display:inline-flex;align-items:center" for="ocrIn">' + esc(T('ocr')) + '</label><input id="ocrIn" type="file" accept="image/*" hidden>' +
+    (sample && sampleImages ? '<label class="btn sec" style="display:inline-flex;align-items:center" for="photo">' + esc(T('aiPhoto')) + '</label><input id="photo" type="file" accept="image/*" hidden>' : '') + '</div>' +
+    '<div class="field"><label for="pn">' + esc(T('pName')) + '</label><input id="pn" value="' + esc(labelDraft.name) + '"></div>' +
+    '<div class="field"><label for="pi">' + esc(T('pIngr')) + '</label><textarea id="pi" placeholder="víz, cukor, szorbit (E420), …">' + esc(labelDraft.ingr) + '</textarea></div>' +
+    '<div class="field"><label for="pf">' + esc(T('pFat')) + '</label><input id="pf" inputmode="decimal" value="' + esc(labelDraft.fat) + '"></div>' +
+    '<label class="chip" style="cursor:pointer"><input id="pp" type="checkbox" ' + (labelDraft.partial ? 'checked' : '') + ' style="width:18px;height:18px"> ' + esc(T('pPartial')) + '</label>' +
+    '<div class="acts" style="margin-top:14px"><button class="btn" id="doAn">' + esc(T('analyse')) + '</button></div><div id="anOut"></div>';
+  const ph = document.getElementById('photo'); if (ph) ph.addEventListener('change', readPhoto);
+  document.getElementById('ocrIn').addEventListener('change', ocrPhoto);
+  ['pn', 'pi', 'pf'].forEach(id => document.getElementById(id).addEventListener('input', e => { labelDraft[{pn:'name',pi:'ingr',pf:'fat'}[id]] = e.target.value; }));
+  document.getElementById('pp').addEventListener('change', e => { labelDraft.partial = e.target.checked; });
+  document.getElementById('doAn').addEventListener('click', () => runLabel(false));
+}
+function parseFat(v) { const x = parseFloat(String(v).replace(',', '.')); return isNaN(x) ? undefined : x; }
+function runLabel() {
+  if (!labelDraft.ingr.trim()) return toast(T('pIngr') + '?');
+  const res = sortWhy(ToleraAnalyser.analyse(labelDraft.ingr, { partial: labelDraft.partial, fat: parseFat(labelDraft.fat) }));
+  const tmp = { id: 'tmp', own: true, n: { hu: labelDraft.name || T('myProd'), en: labelDraft.name || T('myProd') }, ingr: labelDraft.ingr, fat: parseFat(labelDraft.fat), partial: labelDraft.partial, res };
+  const rtL = ratingsOf(tmp);
+  document.getElementById('anOut').innerHTML = '<div style="margin-top:14px">' + alertHTML(rtL, eList(res.ecodes)) + tilesHTML(rtL, tmp, null, eTileHTML(eList(res.ecodes))) + analysisHTML(res, labelDraft.ingr) + '</div><div class="acts"><button class="btn" id="saveOwn">' + esc(T('save')) + '</button></div>';
+  document.getElementById('anOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('saveOwn').addEventListener('click', () => {
+    const o = { id: 'own_' + Date.now().toString(36), name: labelDraft.name || T('myProd'), ingr: labelDraft.ingr, fat: parseFat(labelDraft.fat), partial: labelDraft.partial, date: new Date().toLocaleDateString(lang) };
+    st.own.unshift(o); persist(); toast(T('saved'));
+  });
+}
+async function readPhoto(e) {
+  const f = e.target.files && e.target.files[0]; if (!f || !sample) return;
+  const out = document.getElementById('anOut'); out.innerHTML = '<p class="empty">' + esc(T('photoBusy')) + '</p>';
+  try {
+    const blob = await shrink(f);
+    const prompt = 'You are reading a photo of a food package label. Transcribe ONLY what is printed; never guess. Return strict JSON only, no prose: {"name": string|null, "brand": string|null, "ingredients": string|null (the ingredient list verbatim, original language, without the word "Ingredients:"), "fat_per_100g": number|null, "sugars_per_100g": number|null, "complete": boolean (false if the ingredient list is cut off, blurred or partly unreadable)}.';
+    const r = await sample(prompt, { images: [blob], modelTier: 'default' });
+    const txt = (r && r.text) || ''; const m = txt.match(/\{[\s\S]*\}/);
+    const j = m ? JSON.parse(m[0]) : null;
+    if (!j || !j.ingredients) throw new Error('no ingredients');
+    labelDraft = { name: [j.brand, j.name].filter(Boolean).join(' ').slice(0, 120), ingr: String(j.ingredients).slice(0, 4000), fat: j.fat_per_100g != null ? String(j.fat_per_100g) : '', partial: j.complete === false };
+    renderLabel(); runLabel();
+  } catch (err) { out.innerHTML = '<p class="warn">' + esc(T('aiErr')) + '</p>'; }
+}
+function shrink(file) {
+  return new Promise(res => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); c.toBlob(b => res(b || file), 'image/jpeg', 0.86); };
+    img.onerror = () => res(file); img.src = url;
+  });
+}
+function renderLists() {
+  const tabs = [['plate', T('plate'), (st.plate || []).length], ['fav', T('lFav'), st.fav.length], ['safe', T('lSafe'), st.safe.length], ['block', T('lBlock'), st.block.length], ['own', T('lOwn'), st.own.length], ['hist', T('lHist'), st.recent.length]];
+  let body = '';
+  if (listTab === 'plate') {
+    body = renderPlate();
+  } else if (listTab === 'own') {
+    body = st.own.length ? st.own.map(o => { const it = ownItem(o); return rowHTML(it); }).join('') : '<p class="empty">' + esc(T('ownNo')) + '</p>';
+  } else if (listTab === 'hist') {
+    body = st.recent.length ? '<div class="chips">' + st.recent.map(r => '<button class="chip" data-q="' + esc(r) + '">' + esc(r) + '</button>').join('') + '</div>' : '<p class="empty">' + esc(T('lEmpty')) + '</p>';
+  } else {
+    const arr = st[listTab].map(id => byId[id] || ownById(id)).filter(Boolean);
+    body = arr.length ? arr.map(rowHTML).join('') : '<p class="empty">' + esc(T('lEmpty')) + '</p>';
+  }
+  view.innerHTML = '<h2 class="sec">' + esc(T('lists')) + '</h2><div class="chips">' + tabs.map(t => '<button class="chip" data-lt="' + t[0] + '" aria-pressed="' + (listTab === t[0]) + '">' + esc(t[1]) + ' <span class="n">' + t[2] + '</span></button>').join('') + '</div><div class="list" style="margin-top:12px">' + body + '</div>';
+}
+function sortWhy(res) { const O = ToleraAnalyser.ORDER; ALLCATS.forEach(c => res.cats[c].why.sort((x, y) => (O[y.r] || 0) - (O[x.r] || 0))); return res; }
+function ownItem(o) { const res = sortWhy(ToleraAnalyser.analyse(o.ingr, { partial: o.partial, fat: o.fat })); return { id: o.id, own: true, n: { hu: o.name, en: o.name }, ingr: o.ingr, fat: o.fat, partial: o.partial, date: o.date, res }; }
+function ownById(id) { const o = st.own.find(x => x.id === id); return o ? ownItem(o) : null; }
+
+/* ------------------------------------------------------------------ detail */
+const sheet = document.getElementById('sheet'), sheetBody = document.getElementById('sheetBody');
+let lastFocus = null, sheetStack = [];
+function openSheet(html) { if (!sheet.classList.contains('open')) lastFocus = document.activeElement; sheetBody.innerHTML = html; sheet.classList.add('open'); sheet.scrollTop = 0; document.body.style.overflow = 'hidden'; const b = sheetBody.querySelector('[data-close]'); if (b) b.focus(); }
+function closeSheet() { if (scanStop) scanStop(); if (sheetStack.length) { const prev = sheetStack.pop(); prev(); return; } sheet.classList.remove('open'); document.body.style.overflow = ''; hubState = null; refresh(); if (lastFocus) try { lastFocus.focus(); } catch (e) {} }
+function lvlHTML(l) { if (!l) return ''; return '<span class="lvl"><span aria-hidden="true">' + [5, 4, 3, 2, 1].map(k => '<i class="' + (l <= k ? 'on' : '') + '"></i>').join('') + '</span>' + esc(l + ' – ' + T('lvl')[l]) + '</span>'; }
+function srcLinks(arr) { return arr && arr.length ? '<span class="src">' + arr.map(s => { const o = DB.sources[s]; return o ? '<a href="' + esc(o.url) + '" target="_blank" rel="noopener" title="' + esc(o.t) + '">' + esc(shortSrc(s)) + '</a>' : ''; }).join('') + '</span>' : ''; }
+function shortSrc(s) { const o = DB.sources[s]; const m = o.t.match(/^([^:–(]+?)(?: et al\.|:| –|\()/); return (m ? m[1].trim() : o.t.slice(0, 24)).slice(0, 34) + (o.y ? ' ' + o.y : ''); }
+function fgText(e, p) {
+  const [fr, gl] = e.fg; const ex = Math.round((fr - gl) * 10) / 10;
+  let s = T('fr') + ' ' + num(fr) + ' g · ' + T('gl') + ' ' + num(gl) + ' g / 100 g';
+  s += ex > 0 ? ' → ' + num(ex) + ' g ' + T('excess') : ' → ' + T('balanced');
+  if (p) { const k = p / 100; s += '\n' + T('portion') + ' (~' + p + ' g, ' + T('est') + '): ' + T('fr') + ' ' + num((fr * k).toFixed(1)) + ' g' + (ex > 0 ? ', ' + T('excess') + ' ' + num((ex * k).toFixed(1)) + ' g' : ''); }
+  return s;
+}
+function sorbPortion(v, p, c) {
+  if (!v || !p) return '';
+  const m = L(v).replace(/,/g, '.').match(/^([\d.]+)(?:–([\d.]+))? g\/100 g/); if (!m) return '';
+  const k = p / 100, a = (parseFloat(m[1]) * k).toFixed(1), b = m[2] ? (parseFloat(m[2]) * k).toFixed(1) : null;
+  return T('portion') + ' (~' + p + ' g, ' + T('est') + '): ≈ ' + num(a) + (b ? '–' + num(b) : '') + ' g ' + (c === 'l' ? (lang === 'hu' ? 'laktóz' : 'lactose') : (lang === 'hu' ? 'szorbit' : 'sorbitol'));
+}
+function shortVal(c, e, item) {
+  if (c === 'g') return (e.tags || []).slice(0, 2).map(t => T('stomachTags')[t]).filter(Boolean).join(', ');
+  if (c === 'f' && e.fg) { const ex = Math.round((e.fg[0] - e.fg[1]) * 10) / 10; return T('fr') + ' ' + num(e.fg[0]) + ' g' + (ex > 0 ? ' · +' + num(ex) + ' g' : ''); }
+  if (e.v) { const v = L(e.v); return v.length > 46 ? v.slice(0, 44) + '…' : v; }
+  if (c === 'l' && T('lShort')[e.c]) return T('lShort')[e.c];
+  return e.r === 'u' ? T('noData') : '';
+}
+function tileHTML(jump, label, r, w, v) {
+  return '<button class="tile r-' + r + '" data-jump="' + jump + '"><span class="lb">' + esc(label) + '</span><span class="rt"><i aria-hidden="true"><b>' + SYM[r] + '</b></i><span class="w">' + esc(w) + '</span></span><span class="vl">' + esc(v || '') + '</span></button>';
+}
+function tilesHTML(rt, item, short, extra) {
+  const n = T('catN');
+  return '<div class="tiles">' + CATS.map(c => tileHTML(c, n[c], rt[c], word(c, rt[c]), short ? short[c] : '')).join('') + (extra || '') + '</div>';
+}
+/* --- alerts for watched aspects */
+function alertHTML(rt, elist) {
+  const n = T('catN'); let h = '';
+  const bad = CATS.filter(c => rt[c] === 'r'), mid = CATS.filter(c => rt[c] === 'o');
+  if (bad.length) h += '<div class="alert" role="alert"><b>⚠ ' + esc(T('alertR')) + '</b> ' + esc(bad.map(c => n[c]).join(', ')) + '</div>';
+  if (mid.length) h += '<div class="alert o"><b>' + esc(T('alertO')) + '</b> ' + esc(mid.map(c => n[c]).join(', ')) + '</div>';
+  if (elist && watchE()) { const w = elist.filter(x => x.k && DB.einfo[x.k].rl >= 2); if (w.length) h += '<div class="alert' + (w.some(x => DB.einfo[x.k].rl >= 3) ? '' : ' o') + '"><b>' + esc(T('alertE')) + '</b> ' + esc(w.map(x => eDisp(x.k) + ' ' + L(DB.einfo[x.k].n)).join(', ')) + '</div>'; }
+  return h;
+}
+/* --- E numbers */
+function einfoKey(code) {
+  if (!code || !DB.einfo) return null;
+  let c = String(code).toUpperCase().replace(/[\s-]/g, '');
+  if (DB.einfo[c]) return c;
+  c = c.replace(/I{1,3}$/, ''); if (DB.einfo[c]) return c;
+  const b = c.replace(/[A-D]$/, ''); if (DB.einfo[b]) return b;
+  if (DB.einfo[b + 'A']) return b + 'A';
+  return null;
+}
+function eDisp(k) { return String(k).replace(/(\d)([A-D])$/, (m, a, b) => a + b.toLowerCase()); }
+function eList(ecodes) {
+  const out = [], seen = {};
+  (ecodes || []).forEach(e => { const k = einfoKey(e.code) || einfoKey(e.base); const key = k || e.code; if (seen[key]) return; seen[key] = 1; out.push({ k, code: e.code, byName: !!e.byName }); });
+  return out.sort((a, b) => (b.k ? DB.einfo[b.k].rl : -1) - (a.k ? DB.einfo[a.k].rl : -1));
+}
+function eWorst(list) { const known = list.filter(x => x.k); if (!known.length) return list.length ? 'u' : 'g'; return RL[Math.max.apply(null, known.map(x => DB.einfo[x.k].rl))]; }
+function eTileHTML(list) {
+  if (!watchE()) return '';
+  const warn = list.filter(x => x.k && DB.einfo[x.k].rl >= 2).length;
+  return tileHTML('e', T('eTile'), eWorst(list), list.length ? T('eCount').replace('{n}', list.length) : T('eNoneS'), warn ? T('eWarnN').replace('{n}', warn) : '');
+}
+function eCardHTML(x, selfId) {
+  if (!x.k) return '<div class="ecard"><div class="eh"><b>' + esc(x.code) + '</b><span class="pill r-u">?</span></div><p>' + esc(T('eUnknown')) + '</p></div>';
+  const e = DB.einfo[x.k], r = RL[e.rl], add = addByCode(x.k);
+  return '<div class="ecard"><div class="eh"><b>' + esc(eDisp(x.k) + ' – ' + L(e.n)) + '</b><span class="pill r-' + r + '">' + SYM[r] + ' ' + esc(T('eRlS')[e.rl]) + '</span></div>' +
+    '<span class="lbl">' + esc(L(e.cls)) + (x.byName ? ' · ' + esc(T('eByName')) : '') + '</span>' +
+    '<span class="lbl">' + esc(T('eWhat')) + '</span><p>' + esc(L(e.d)) + '</p>' +
+    '<span class="lbl">' + esc(T('eRisk')) + ' · ' + esc(T('eRl')[e.rl]) + '</span><p>' + esc(L(e.risk)) + '</p>' + srcLinks(e.src) +
+    (add && add.id !== selfId ? '<div><button class="ebtn" data-sub="' + esc(add.id) + '">' + esc(T('eOpen')) + '</button></div>' : '') + '</div>';
+}
+function eSectionHTML(list, selfId) {
+  const r = eWorst(list);
+  return '<section class="det" id="d-e"><h3>' + esc(T('eT')) + ' <span class="pill r-' + r + '">' + (list.length ? list.length : SYM.g) + '</span></h3>' +
+    (list.length ? list.map(x => eCardHTML(x, selfId)).join('') : '<p>' + esc(T('eNone')) + '</p>') + '</section>';
+}
+function reasonText(c, e) { if (e.t) return L(e.t); const k = CODES[e.c]; return k ? k[lang === 'hu' ? 0 : 1] : ''; }
+function openItem(id, push) {
+  const item = byId[id] || ownById(id); if (!item) return;
+  if (push && sheet.classList.contains('open')) { const prevHTML = sheetBody.innerHTML; sheetStack.push(() => { sheetBody.innerHTML = prevHTML; }); }
+  st.views[id] = (st.views[id] || 0) + 1; persist();
+  if (item.off) { if (!(st.cache && st.cache[item.ean])) cachePut(item); refreshIfStale(item); }
+  if (item.store || item.own) return openProduct(item);
+  const rt = ratingsOf(item);
+  const short = {}; CATS.forEach(c => { short[c] = shortVal(c, item[c], item); });
+  const n = T('catN');
+  let h = head(item) +
+    '<p class="kick">' + esc(T('cat')[item.cat]) + (item.code ? ' · ' + esc(item.code) : '') + (item.cls ? ' · ' + esc(L(item.cls)) : '') + '</p>' +
+    '<h2 class="dtitle">' + esc(L(item.n)) + '</h2><p class="alt">' + esc(lang === 'hu' ? item.n.en : item.n.hu) + '</p>' +
+    listBanner(item.id) + alertHTML(rt, item.ek ? item.ek.map(k => ({ k })) : null) + tilesHTML(rt, item, short, item.ek ? eTileHTML(item.ek.map(k => ({ k }))) : '') + actsHTML(item.id) +
+    (st.mode === 'hfi' ? '<div class="warn">' + esc(T('hfiWarn')) + '</div>' : '') + portionHTML(item);
+  if (item.ek && watchE()) h += eSectionHTML(item.ek.map(k => ({ k })), item.id);
+  CATS.forEach(c => {
+    const e = item[c] || { r: 'u', c: 'lNoData', lvl: 5 }; const r = rt[c];
+    let val = '';
+    if (c !== 'g') {
+      if (c === 'f' && e.fg) val = fgText(e, item.p); else if (e.v) val = L(e.v) + (c === 's' || c === 'l' ? '\n' + sorbPortion(e.v, item.p, c) : ''); else val = (c === 'l' && e.r !== 'u') ? '–' : T('noData');
+    }
+    const tags = c === 'g' && e.tags && e.tags.length ? '<div class="tags">' + e.tags.map(t => '<span>' + esc(T('stomachTags')[t] || t) + '</span>').join('') + '</div>' : '';
+    const extraNote = c === 'h' && ['meat', 'fish', 'dairy', 'sauce', 'ready', 'drink'].includes(item.cat) ? '<p class="sub">' + esc(T('hNote')) + '</p>' : (c === 'g' ? '<p class="sub">' + esc(T('gNote')) + '</p>' : (c === 'l' && e.v ? '<p class="sub">' + esc(T('lGrade')) + '</p>' : ''));
+    h += '<section class="det" id="d-' + c + '"><h3>' + esc(n[c]) + ' <span class="pill r-' + r + '">' + SYM[r] + ' ' + esc(word(c, r)) + '</span></h3>' +
+      '<p>' + esc(reasonText(c, e) || (c === 'g' ? '' : CODES[e.c] ? '' : '')) + (c === 'g' && !e.t && e.tags && !e.tags.length ? esc(lang === 'hu' ? 'Nincs ismert irritáló tulajdonsága.' : 'No known irritating properties.') : '') + '</p>' + tags +
+      '<dl class="kv">' + (c !== 'g' ? '<dt>' + esc(T('value')) + '</dt><dd style="white-space:pre-line">' + esc(val.trim()) + '</dd>' : '') +
+      (e.b ? '<dt>' + esc(T('basis')) + '</dt><dd>' + esc(T('basisW')[e.b] || e.b) + '</dd>' : '') +
+      '<dt>' + esc(T('certainty')) + '</dt><dd>' + lvlHTML(e.lvl) + '</dd></dl>' + srcLinks(e.src) + extraNote + '</section>';
+  });
+  if (item.note) h += '<div class="note">' + esc(L(item.note)) + '</div>';
+  if (st.usda && item.cat !== 'additive') h += '<section class="det"><h3>' + esc(T('usdaT')) + '</h3><div id="usdaOut"><div class="acts"><button class="btn sec" data-usda="' + esc(item.id) + '">' + esc(T('usdaBtn')) + '</button></div></div></section>';
+  const used = uniq(CATS.flatMap(c => (item[c] && item[c].src) || []).concat(item.ek && watchE() ? item.ek.flatMap(k => DB.einfo[k].src) : []));
+  if (used.length) h += '<section class="det"><h3>' + esc(T('sources')) + '</h3><ul class="srclist" style="margin-top:10px">' + used.map(srcLi).join('') + '</ul></section>';
+  openSheet(h);
+}
+function srcLi(s) { const o = DB.sources[s]; if (!o) return ''; return '<li><b>' + esc(o.t) + '</b><span class="sub">' + esc([o.pub, o.y].filter(Boolean).join(', ')) + ' · ' + esc(T('lvl')[o.l]) + '</span><br><a href="' + esc(o.url) + '" target="_blank" rel="noopener">' + esc(o.url.replace(/^https:\/\//, '').slice(0, 60)) + '</a></li>'; }
+function head(item) { return '<div class="shead"><button class="iconbtn" data-close>‹ ' + esc(T('back')) + '</button><span class="sp"></span><button class="iconbtn" data-copy="' + esc(item.id) + '">' + esc(T('copy')) + '</button></div>'; }
+function listBanner(id) { if (st.block.includes(id)) return '<div class="warn" style="border-color:var(--r);background:var(--rbg)">' + esc(T('onBlock')) + '</div>'; if (st.safe.includes(id)) return '<div class="note" style="background:var(--gbg)">' + esc(T('onSafe')) + '</div>'; return ''; }
+function actsHTML(id) {
+  return '<div class="acts"><button class="chip" data-tog="fav" data-id="' + esc(id) + '" aria-pressed="' + st.fav.includes(id) + '">♥ ' + esc(T('fav')) + '</button>' +
+    '<button class="chip saf" data-tog="safe" data-id="' + esc(id) + '" aria-pressed="' + st.safe.includes(id) + '">✓ ' + esc(T('safe')) + '</button>' +
+    '<button class="chip blk" data-tog="block" data-id="' + esc(id) + '" aria-pressed="' + st.block.includes(id) + '">✕ ' + esc(T('block')) + '</button>' +
+    '<button class="chip" data-plate="' + esc(id) + '">' + esc(T('plateAdd')) + '</button>' +
+    (String(id).startsWith('own_') ? '<button class="chip" data-del="' + esc(id) + '">' + esc(T('delete')) + '</button>' : '') + '</div>';
+}
+function analysisHTML(res, displayText) {
+  const disp = ToleraAnalyser.analyse(displayText, {});
+  let marked = '', pos = 0; const spans = disp.hits.slice().sort((a, b) => a.start - b.start);
+  spans.forEach(hh => { if (hh.start < pos) return; const ev = Object.entries(hh.eff).filter(([c]) => CATS.includes(c)).map(x => x[1]); const worst = hh.info || !ev.length ? 'i' : ['r', 'o', 'y', 'g'].find(r => ev.includes(r)) || 'i'; marked += esc(displayText.slice(pos, hh.start)) + '<mark class="m-' + worst + '" title="' + esc(L(hh.lab)) + '">' + esc(displayText.slice(hh.start, hh.end)) + '</mark>'; pos = hh.end; });
+  marked += esc(displayText.slice(pos));
+  const seen = {}; const hits = res.hits.filter(hh => { if (seen[hh.rule]) return false; seen[hh.rule] = 1; return true; });
+  hits.sort((a, b) => (a.info ? 1 : 0) - (b.info ? 1 : 0));
+  let h = (res.partial ? '<div class="warn">' + esc(T('partial')) + '</div>' : '') +
+    '<section class="det"><h3>' + esc(T('pIngr')) + '</h3><p class="ing">' + marked + '</p></section>';
+  if (hits.length) h += '<section class="det"><h3>' + esc(T('detected')) + '</h3><div class="hits">' + hits.map(hh => {
+    const ee = Object.entries(hh.eff).filter(([c]) => CATS.includes(c));
+    const eff = hh.info || !ee.length ? '<span class="pill r-u">' + esc(T('info')) + '</span>' : ee.map(([c, r]) => '<span class="pill r-' + r + '">' + T('ab')[c] + ' ' + SYM[r] + '</span>').join(' ');
+    return '<button class="hit" ' + (hh.link && byId[hh.link] ? 'data-sub="' + esc(hh.link) + '"' : 'disabled') + '><span class="t"><b>' + esc(L(hh.lab)) + '</b>' + esc(L(hh.why)) + '</span><span>' + eff + '</span></button>';
+  }).join('') + '</div></section>';
+  const codes = res.ecodes.map(e => ({ e, a: addByCode(e.code) || addByCode(e.base) })).filter(x => x.a);
+  if (watchE()) h += eSectionHTML(eList(res.ecodes));
+  else if (codes.length) h += '<section class="det"><h3>' + esc(T('ecodes')) + '</h3><div class="hits">' + uniq(codes.map(x => x.a.id)).map(id => { const a = byId[id]; const rt = ratingsOf(a); return '<button class="hit" data-sub="' + esc(id) + '"><span class="t"><b>' + esc((a.code ? a.code + ' – ' : '') + L(a.n)) + '</b>' + esc(L(a.cls)) + '</span>' + miniHTML(rt) + '</button>'; }).join('') + '</div></section>';
+  CATS.forEach(c => { const w = res.cats[c].why.filter(x => x.lab); if (!w.length) return; });
+  return h;
+}
+let CODEMAP = null;
+function addByCode(code) {
+  if (!CODEMAP) { CODEMAP = {}; DB.foods.filter(f => f.cat === 'additive').forEach(a => { [a.code].concat(a.syn || []).forEach(s => { const m = String(s).toUpperCase().match(/^E\d{3,4}[A-D]?(I{1,3})?/); if (m) CODEMAP[m[0]] = a; }); const r = String(a.code).match(/^E(\d{3,4})[a-d]?–(\d{3,4})/); if (r) for (let k = +r[1]; k <= +r[2]; k++) CODEMAP['E' + k] = CODEMAP['E' + k] || a; }); }
+  return CODEMAP[String(code).toUpperCase()] || null;
+}
+function openProduct(p) {
+  const res = p.own ? p.res : rateProduct(p);
+  const rt = ratingsOf(p);
+  const short = {}; CATS.forEach(c => { const w = res.cats[c].why[0]; short[c] = w && w.lab ? L(w.lab) : ''; });
+  const disp = lang === 'hu' ? (p.ingr_hu || p.ingr) : p.ingr;
+  let h = head(p) + '<p class="kick">' + esc(p.own ? T('myProd') : ((String(p.brand).toLowerCase() === String(p.store).toLowerCase() ? p.store : p.brand + ' · ' + p.store) + (p.qty ? ' · ' + p.qty : ''))) + '</p><h2 class="dtitle">' + esc(L(p.n)) + '</h2>' +
+    (p.img ? '<img class="pimg" src="' + esc(p.img) + '" alt="" loading="lazy" onerror="this.remove()">' : '') +
+    (p.ean ? '<p class="alt">EAN ' + esc(p.ean) + '</p>' : '<p class="alt"></p>') + listBanner(p.id) + (p.off && !p.ingr ? '<div class="warn">' + esc(T('noIngr')) + '</div>' : '') + alertHTML(rt, eList(res.ecodes)) + tilesHTML(rt, p, short, eTileHTML(eList(res.ecodes))) + actsHTML(p.id) +
+    (st.mode === 'hfi' ? '<div class="warn">' + esc(T('hfiWarn')) + '</div>' : '') + portionHTML(p);
+  CATS.forEach(c => {
+    const w = res.cats[c].why;
+    h += '<section class="det" id="d-' + c + '"><h3>' + esc(T('catN')[c]) + ' <span class="pill r-' + rt[c] + '">' + SYM[rt[c]] + ' ' + esc(word(c, rt[c])) + '</span></h3>' +
+      w.map(x => '<p>' + (x.r ? '<span class="pill r-' + x.r + '">' + SYM[x.r] + '</span> ' : '') + '<b>' + esc(L(x.lab)) + '</b> – ' + esc(L(x.why)) + '</p>').join('') +
+      '<dl class="kv"><dt>' + esc(T('value')) + '</dt><dd>' + esc(T('noData')) + '</dd><dt>' + esc(T('certainty')) + '</dt><dd>' + lvlHTML(p.own ? 5 : 4) + '</dd></dl>' + (c === 'g' ? '<p class="sub">' + esc(T('gNote')) + '</p>' : '') + (c === 'l' ? '<p class="sub">' + esc(T('lNote')) + '</p>' : '') + '</section>';
+  });
+  h += analysisHTML(res, disp);
+  if (!p.own && p.lang !== 'hu' && lang === 'hu' && p.ingr_hu) h += '<details class="more det"><summary>' + esc(T('origIngr')) + '</summary><p class="ing">' + esc(p.ingr) + '</p><p class="sub">' + esc(T('trNote')) + '</p></details>';
+  if (!p.own) {
+    const nk = T('nutK');
+    h += '<section class="det"><h3>' + esc(T('nut')) + '</h3>' + (p.nut ? '<table class="nut">' + Object.keys(nk).filter(k => p.nut[k] != null).map(k => '<tr><td>' + esc(nk[k]) + '</td><td>' + esc(num(p.nut[k])) + (k === 'kcal' ? '' : ' g') + '</td></tr>').join('') + '</table>' : '<p class="sub">' + esc(T('nutNA')) + '</p>') + '</section>';
+    h += '<section class="det"><h3>' + esc(T('dataSrc')) + '</h3><p>' + esc(p.off ? T('liveSrc') : p.srcname) + ' · ' + esc(p.date) + ' · ' + esc(T('lvl')[4]) + '</p><p><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.off ? T('openOFF') : T('photoP') + ' ↗') + '</a></p><p class="sub">' + esc(T('storeNote').replace('{d}', p.date)) + '</p></section>';
+  }
+  openSheet(h);
+}
+function copySummary(id) {
+  const it = byId[id] || ownById(id); if (!it) return;
+  const rt = ratingsOf(it); const lines = [L(it.n)].concat(CATS.map(c => T('catN')[c] + ': ' + word(c, rt[c])));
+  const txt = lines.join('\n') + '\n(Tolera)';
+  try { navigator.clipboard.writeText(txt).then(() => toast(T('copied')), () => toast(txt)); } catch (e) { toast(txt); }
+}
+async function askAI(q) {
+  if (!sample) return;
+  openSheet('<div class="shead"><button class="iconbtn" data-close>‹ ' + esc(T('back')) + '</button></div><p class="empty">' + esc(T('aiBusy')) + '</p>');
+  const prompt = 'Food or product: "' + q.slice(0, 120) + '".\nGive a cautious, qualitative assessment for five separate aspects: (h) histamine intolerance, (s) sorbitol / polyol intolerance, (f) fructose malabsorption, (l) lactose intolerance, (g) general gentleness for an irritated/sensitive stomach. Ratings: "g" generally fine, "y" caution/portion-dependent, "o" significant – small portions only, "r" usually problematic, "u" not known. Rules: NEVER state numeric contents or amounts. Distinguish measured histamine content from unproven "liberator" claims. If you do not recognise the food, use "u" everywhere. Reply with strict JSON only: {"name_hu":string,"name_en":string,"h":{"r":"g|y|o|r|u","why_hu":string,"why_en":string},"s":{...},"f":{...},"l":{...},"g":{...}} with each why under 160 characters.';
+  try {
+    const r = await sample(prompt, { modelTier: 'default' });
+    const m = ((r && r.text) || '').match(/\{[\s\S]*\}/); const j = JSON.parse(m[0]);
+    const ok = x => ['g', 'y', 'o', 'r', 'u'].includes(x) ? x : 'u';
+    const rt = {}; CATS.forEach(c => { rt[c] = ok(j[c] && j[c].r); });
+    let h = '<div class="shead"><button class="iconbtn" data-close>‹ ' + esc(T('back')) + '</button></div><p class="kick">' + esc(T('aiT')) + '</p><h2 class="dtitle">' + esc(lang === 'hu' ? (j.name_hu || q) : (j.name_en || q)) + '</h2><div class="warn">' + esc(T('aiWarn')) + '</div>' + tilesHTML(rt, null, {});
+    CATS.forEach(c => { h += '<section class="det"><h3>' + esc(T('catN')[c]) + ' <span class="pill r-' + rt[c] + '">' + SYM[rt[c]] + ' ' + esc(word(c, rt[c])) + '</span></h3><p>' + esc(j[c] ? (lang === 'hu' ? j[c].why_hu : j[c].why_en) : '') + '</p><dl class="kv"><dt>' + esc(T('value')) + '</dt><dd>' + esc(T('noData')) + '</dd><dt>' + esc(T('certainty')) + '</dt><dd>' + lvlHTML(5) + '</dd></dl></section>'; });
+    openSheet(h);
+  } catch (e) { openSheet('<div class="shead"><button class="iconbtn" data-close>‹ ' + esc(T('back')) + '</button></div><p class="warn">' + esc(T('aiErr')) + '</p>'); }
+}
+function openSettings() {
+  const seg = (name, val, opts) => '<div class="seg">' + opts.map(o => '<button class="chip" data-set="' + name + '" data-val="' + o[0] + '" aria-pressed="' + (val === o[0]) + '">' + esc(o[1]) + '</button>').join('') + '</div>';
+  const lv = T('lvl');
+  const h = '<div class="shead"><button class="iconbtn" data-close>‹ ' + esc(T('back')) + '</button></div><h2 class="dtitle">' + esc(T('settings')) + '</h2>' +
+    '<section class="det"><h3>' + esc(T('watchT')) + '</h3><p>' + esc(T('watchIntro')) + '</p><div class="watch">' + ALLCATS.concat(['e']).map(c => '<button class="chip" data-watch="' + c + '" aria-pressed="' + (c === 'e' ? watchE() : CATS.includes(c)) + '">' + (c === 'e' ? esc(T('watchE')) : esc(T('catN')[c])) + '</button>').join('') + '</div></section>' +
+    '<section class="det"><h3>' + esc(T('lang')) + '</h3><div style="margin-top:10px">' + seg('lang', lang, [['hu', 'Magyar'], ['en', 'English']]) + '</div></section>' +
+    '<section class="det"><h3>' + esc(T('theme')) + '</h3><div style="margin-top:10px">' + seg('theme', st.theme, [['auto', T('tAuto')], ['light', T('tLight')], ['dark', T('tDark')]]) + '</div></section>' +
+    '<section class="det"><h3>' + esc(T('mode')) + '</h3><div style="margin-top:10px">' + seg('mode', st.mode, [['fm', T('mFM')], ['hfi', T('mHFI')]]) + '</div>' + (st.mode === 'hfi' ? '<div class="warn" style="margin-top:10px">' + esc(T('hfiWarn')) + '</div>' : '') + '</section>' +
+    '<section class="det"><h3>' + esc(T('installT')) + '</h3><p>' + esc(T('installTxt')) + '</p></section>' +
+    '<section class="det"><h3>' + esc(T('offlineT')) + '</h3><p>' + esc(T('offlineInfo').replace('{n}', Object.keys(st.cache || {}).length)) + '</p><div class="acts"><button class="btn sec" data-clearcache>' + esc(T('clearCache')) + '</button></div></section>' +
+    '<section class="det"><h3>' + esc(T('usdaT')) + '</h3><div class="field"><label for="usdaUrl">' + esc(T('usdaSet')) + '</label><input id="usdaUrl" type="url" placeholder="https://….workers.dev" value="' + esc(st.usda || '') + '"></div><p class="sub">' + esc(T('usdaHelp')) + '</p></section>' +
+    '<section class="det"><h3>' + esc(T('sync')) + '</h3><p>' + esc(sync.status === 'on' ? T('syncOn') : sync.status === 'pend' ? T('syncPend') : T('syncOff')) + '</p></section>' +
+    '<section class="det"><h3>' + esc(T('legend')) + '</h3>' + legendHTML() + '<p class="sub">' + esc(T('oNote')) + '</p><p class="sub">' + esc(T('lGrade')) + '</p><p class="sub">' + esc(T('lNote')) + '</p></section>' +
+    '<section class="det"><h3>' + esc(T('eLegend')) + '</h3><dl class="kv">' + [0, 1, 2, 3].map(k => '<dt><span class="pill r-' + RL[k] + '">' + SYM[RL[k]] + ' ' + esc(T('eRlS')[k]) + '</span></dt><dd>' + esc(T('eRl')[k]) + '</dd>').join('') + '</dl></section>' +
+    '<section class="det"><h3>' + esc(T('evid')) + '</h3><dl class="kv">' + [1, 2, 3, 4, 5].map(k => '<dt>' + lvlHTML(k).replace(/ – .*<\/span>$/, '</span>') + '</dt><dd>' + esc(lv[k]) + '</dd>').join('') + '</dl></section>' +
+    '<section class="det"><h3>' + esc(T('about')) + '</h3><p>' + esc(T('disclaimer')) + '</p><p>' + esc(T('baNote')) + '</p><p class="sub">' + esc(lang === 'hu' ? 'Adatbázis: ' : 'Database: ') + DB.foods.length + ' ' + esc(lang === 'hu' ? 'élelmiszer és adalékanyag' : 'foods and additives') + ', ' + DB.products.length + ' ' + esc(lang === 'hu' ? 'bolti termék' : 'store products') + ' · ' + esc(DB.version) + '</p></section>' +
+    '<section class="det"><h3>' + esc(T('allSrc')) + '</h3><ul class="srclist" style="margin-top:10px">' + Object.keys(DB.sources).map(srcLi).join('') + '</ul></section>';
+  openSheet(h);
+}
+
+/* ------------------------------------------------------------------ online: Open Food Facts, barcode, OCR, portion, plate */
+Object.assign(S.hu, {
+  liveT:'Online termékkeresés (Open Food Facts)', liveIntro:'Több millió termék, köztük sok Lidl, SPAR és ALDI termék. Az összetevőlistát az alkalmazás elemzi – ez az összetevőkön alapuló becslés (4. szint), nem mért hisztamin-, szorbit- vagy fruktózérték. A hazai lefedettség nem teljes.',
+  livePh:'Termék neve, márka… (pl. Milbona joghurt)', liveBtn:'Keresés', huOnly:'Csak Magyarországon kapható', liveBusy:'Keresés az Open Food Facts adatbázisban…', liveNone:'Nincs online találat erre a keresésre.',
+  liveErr:'Az online adatbázis most nem érhető el. Próbáld újra később.', liveBlocked:'Ebben a nézetben (a Claude-on belüli előnézetben) az online adatbázis nem érhető el – a telefonra telepített változatban működik.',
+  offline:'Nincs internetkapcsolat – a helyi adatbázis és a korábban megnézett termékek érhetők el.', rate:'Az Open Food Facts percenként legfeljebb 10 keresést enged. Próbáld újra {s} másodperc múlva.',
+  curated:'Ellenőrzött mintatermékek', cachedT:'Korábban megnézett online termékek (offline is elérhető)', scan:'Vonalkód beolvasása', eanPh:'Vonalkód (EAN) beírása', lookup:'Keresés',
+  scanBusy:'Irányítsd a kamerát a vonalkódra…', camNA:'A kamera itt nem érhető el. Fotózd le a vonalkódot, vagy írd be a számot.', barPhoto:'Fotó a vonalkódról', barNotRead:'Ezen a képen nem sikerült vonalkódot felismerni.',
+  notFound:'Ez a vonalkód nincs benne az Open Food Facts adatbázisban. Fotózd le az összetevőlistát a Címke fülön.', noIngr:'Ennél a terméknél nincs összetevőlista az adatbázisban – fotózd le a csomagolást a Címke fülön.',
+  onlineQ:'Keresés az online termékadatbázisban', eanQ:'Vonalkód keresése', liveSrc:'Open Food Facts (élő lekérdezés)', openOFF:'Megnyitás az Open Food Facts oldalán ↗', more:'Több találat',
+  ocr:'Fotó → szövegfelismerés (internet nélkül is)', ocrBusy:'Szövegfelismerés… {p}%', ocrLoad:'A szövegfelismerő betöltése (első alkalommal ~10 MB)…', ocrHint:'A felismert szöveget ellenőrizd és javítsd, mielőtt elemzed.', ocrErr:'A szövegfelismerés nem sikerült. Próbáld élesebb, egyenesebb fotóval.', aiPhoto:'Fotó → Claude olvassa le',
+  portionT:'Adagkalkulátor', portionG:'Elfogyasztott mennyiség (g / ml)', portionNone:'Ehhez a tételhez nincs mért fruktóz- vagy szorbitérték, ezért mennyiséget nem számolunk.',
+  pFr:'Fruktóz', pGl:'Glükóz', pEx:'Többletfruktóz', pBal:'nincs többletfruktóz (glükóz ≥ fruktóz)', pSo:'Szorbit', pSug:'Összes cukor', pPol:'Poliolok (címke szerint)', pFrLab:'Fruktóz (címke szerint)',
+  plate:'Tányér', plateAdd:'+ Tányérra', plateAdded:'Hozzáadva a tányérhoz', plateT:'Tányér – teljes étel elemzése, összehasonlítás',
+  plateEmpty:'A tányér üres. Egy élelmiszer vagy termék adatlapján a „+ Tányérra” gombbal adhatsz hozzá – így egy több összetevős ételt elemezhetsz, vagy termékeket hasonlíthatsz össze.',
+  plateSum:'Az étel összesített értékelése', plateWorst:'Kategóriánként a legkedvezőtlenebb összetevő dönt.', plateFr:'Fruktóz összesen', plateGl:'Glükóz összesen', plateEx:'Fruktóz − glükóz', plateSo:'Szorbit + poliolok (mért és címkeértékekből)', plateSug:'Cukor (termékcímkékből)',
+  plateUnk:'{n} tételnél nincs mért érték – a valós mennyiség ennél több lehet.', clearPlate:'Tányér ürítése', grams:'g',
+  usdaT:'USDA FoodData Central', usdaBtn:'USDA tápanyagadatok lekérése', usdaNote:'Külső adatbázis (2. szint) – tájékoztató; nem írja felül az alkalmazás ellenőrzött értékeit.', usdaSet:'USDA proxy címe (nem kötelező)',
+  usdaHelp:'Az USDA API-kulcs nem kerülhet a telefonos kódba, ezért egy saját, ingyenes Cloudflare Worker proxy kell hozzá (lásd a telepítési útmutatót). Üresen hagyva ez a funkció ki van kapcsolva.', usdaErr:'Az USDA lekérdezés nem sikerült.', usdaNone:'Nincs USDA-találat.',
+  offlineT:'Offline adatok', offlineInfo:'{n} online termék van eltárolva ezen az eszközön. A 30 napnál régebbieket megnyitáskor frissítjük, ha van internet.', clearCache:'Tárolt termékek törlése',
+  installT:'Telepítés telefonra', installTxt:'iPhone: nyisd meg Safariban → Megosztás gomb → „Főképernyőhöz adás”. Android: Chrome menü (⋮) → „Alkalmazás telepítése”.'
+});
+Object.assign(S.en, {
+  liveT:'Online product search (Open Food Facts)', liveIntro:'Millions of products, including many from Lidl, SPAR and ALDI. The app analyses the ingredient list – an ingredient-based estimate (level 4), not measured histamine, sorbitol or fructose. Hungarian coverage is incomplete.',
+  livePh:'Product name, brand… (e.g. Milbona yogurt)', liveBtn:'Search', huOnly:'Sold in Hungary only', liveBusy:'Searching Open Food Facts…', liveNone:'No online results for this search.',
+  liveErr:'The online database is not reachable right now. Please try again later.', liveBlocked:'In this view (the preview inside Claude) the online database cannot be reached – it works in the version installed on your phone.',
+  offline:'No internet connection – the local database and previously viewed products are available.', rate:'Open Food Facts allows at most 10 searches per minute. Try again in {s} seconds.',
+  curated:'Verified sample products', cachedT:'Previously viewed online products (available offline)', scan:'Scan barcode', eanPh:'Type a barcode (EAN)', lookup:'Look up',
+  scanBusy:'Point the camera at the barcode…', camNA:'The camera is not available here. Take a photo of the barcode or type the number.', barPhoto:'Photo of the barcode', barNotRead:'No barcode could be read in this photo.',
+  notFound:'This barcode is not in Open Food Facts. Photograph the ingredient list on the Label tab.', noIngr:'This product has no ingredient list in the database – photograph the pack on the Label tab.',
+  onlineQ:'Search the online product database', eanQ:'Look up barcode', liveSrc:'Open Food Facts (live lookup)', openOFF:'Open on Open Food Facts ↗', more:'More results',
+  ocr:'Photo → text recognition (works offline)', ocrBusy:'Recognising text… {p}%', ocrLoad:'Loading the text recogniser (first time ~10 MB)…', ocrHint:'Check and correct the recognised text before analysing.', ocrErr:'Text recognition failed. Try a sharper, straighter photo.', aiPhoto:'Photo → Claude reads it',
+  portionT:'Portion calculator', portionG:'Amount eaten (g / ml)', portionNone:'No measured fructose or sorbitol value for this item, so no amounts are calculated.',
+  pFr:'Fructose', pGl:'Glucose', pEx:'Excess fructose', pBal:'no excess fructose (glucose ≥ fructose)', pSo:'Sorbitol', pSug:'Total sugars', pPol:'Polyols (per label)', pFrLab:'Fructose (per label)',
+  plate:'Plate', plateAdd:'+ Add to plate', plateAdded:'Added to plate', plateT:'Plate – analyse a whole meal, compare',
+  plateEmpty:'The plate is empty. Use “+ Add to plate” on any food or product page to analyse a multi-ingredient meal or compare products.',
+  plateSum:'Combined rating of the meal', plateWorst:'In each category the least favourable ingredient decides.', plateFr:'Total fructose', plateGl:'Total glucose', plateEx:'Fructose − glucose', plateSo:'Sorbitol + polyols (measured and label values)', plateSug:'Sugars (from product labels)',
+  plateUnk:'{n} items have no measured value – the real amount may be higher.', clearPlate:'Clear plate', grams:'g',
+  usdaT:'USDA FoodData Central', usdaBtn:'Fetch USDA nutrient data', usdaNote:'External database (level 2) – for information; it never overrides the app’s verified values.', usdaSet:'USDA proxy URL (optional)',
+  usdaHelp:'The USDA API key must not be in the phone code, so a free Cloudflare Worker proxy of your own is needed (see the install guide). Leave empty to turn this off.', usdaErr:'The USDA lookup failed.', usdaNone:'No USDA match.',
+  offlineT:'Offline data', offlineInfo:'{n} online products are stored on this device. Items older than 30 days are refreshed when opened online.', clearCache:'Delete stored products',
+  installT:'Install on your phone', installTxt:'iPhone: open in Safari → Share button → “Add to Home Screen”. Android: Chrome menu (⋮) → “Install app”.'
+});
+S.hu.nutK.fructose = 'Fruktóz'; S.hu.nutK.polyols = 'Poliolok'; S.en.nutK.fructose = 'Fructose'; S.en.nutK.polyols = 'Polyols';
+
+const IN_FRAME = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+const OFF = 'https://world.openfoodfacts.org';
+const OFF_FIELDS = 'code,product_name,product_name_hu,product_name_en,brands,stores,quantity,lang,ingredients_text,ingredients_text_hu,ingredients_text_en,nutriments,image_front_small_url';
+let searchTimes = [], live = { q: '', res: [], busy: false, msg: '', page: 1, count: 0 };
+const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function storeOf(s) { s = String(s || '').toLowerCase(); if (s.includes('lidl')) return 'Lidl'; if (s.includes('spar')) return 'SPAR'; if (s.includes('aldi')) return 'ALDI'; return s ? s.split(',')[0].trim().slice(0, 30) : '—'; }
+function offToProduct(o) {
+  const n = o.nutriments || {};
+  const g = k => { const v = n[k]; const x = typeof v === 'number' ? v : (typeof v === 'string' && v.trim() !== '' ? +v : NaN); return isNaN(x) ? undefined : Math.round(x * 10) / 10; };
+  const nut = { kcal: g('energy-kcal_100g'), fat: g('fat_100g'), satfat: g('saturated-fat_100g'), carbs: g('carbohydrates_100g'), sugars: g('sugars_100g'), fructose: g('fructose_100g'), polyols: g('polyols_100g'), fiber: g('fiber_100g'), protein: g('proteins_100g') };
+  Object.keys(nut).forEach(k => { if (nut[k] === undefined) delete nut[k]; });
+  const name = String(o.product_name_hu || o.product_name || o.product_name_en || ('EAN ' + o.code)).slice(0, 140);
+  const ingr = String(o.ingredients_text_hu || o.ingredients_text || o.ingredients_text_en || '').trim().slice(0, 5000);
+  const img = String(o.image_front_small_url || '');
+  return { id: 'off_' + o.code, kind: 'prod', off: true, store: storeOf(o.stores), brand: String(o.brands || '').split(',')[0].trim().slice(0, 60) || '—',
+    n: { hu: name, en: String(o.product_name_en || o.product_name || name).slice(0, 140) }, qty: String(o.quantity || '').slice(0, 30), ean: String(o.code), lang: o.ingredients_text_hu ? 'hu' : String(o.lang || ''),
+    ingr, ingr_hu: '', partial: false, nut: Object.keys(nut).length ? nut : null, img: img.startsWith('https://') ? img : '',
+    url: 'https://hu.openfoodfacts.org/product/' + encodeURIComponent(o.code), srcname: 'Open Food Facts', date: todayStr(), t: Date.now() };
+}
+function registerProduct(p) {
+  byId[p.id] = p; delete prodCache[p.id];
+  INDEX = INDEX.filter(e => e.id !== p.id);
+  INDEX.push({ id: p.id, kind: 'prod', toks: tokens([p.store, p.brand, p.n.hu, p.n.en, p.ean].join(' ')), name: normQ(p.n.hu + ' ' + p.brand), extra: tokens(p.ingr) });
+}
+function cachePut(p) {
+  st.cache = st.cache || {};
+  st.cache[p.ean] = p;
+  const keys = Object.keys(st.cache);
+  if (keys.length > 400) keys.sort((a, b) => (st.cache[a].t || 0) - (st.cache[b].t || 0)).slice(0, keys.length - 400).forEach(k => delete st.cache[k]);
+  persist();
+}
+function loadCache() { Object.values(st.cache || {}).forEach(p => { if (p && p.id && p.ean) { p.kind = 'prod'; registerProduct(p); } }); }
+async function offFetch(url) {
+  if (!navigator.onLine) throw { code: 'offline' };
+  const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 15000);
+  try {
+    const r = await fetch(url, { signal: ac.signal, headers: { Accept: 'application/json' } });
+    if (r.status === 429) throw { code: 'rate', wait: 60 };
+    if (!r.ok) throw { code: 'http', status: r.status };
+    return await r.json();
+  } catch (e) {
+    if (e && e.code) throw e;
+    if (e && e.name === 'AbortError') throw { code: 'timeout' };
+    throw { code: IN_FRAME ? 'blocked' : 'net' };
+  } finally { clearTimeout(to); }
+}
+function liveMsg(e) {
+  if (!e) return '';
+  if (e.code === 'offline') return T('offline');
+  if (e.code === 'blocked') return T('liveBlocked');
+  if (e.code === 'rate') return T('rate').replace('{s}', e.wait || 60);
+  return T('liveErr');
+}
+async function offSearch(q, page) {
+  const now = Date.now(); searchTimes = searchTimes.filter(t => now - t < 60000);
+  if (searchTimes.length >= 9) throw { code: 'rate', wait: Math.ceil((60000 - (now - searchTimes[0])) / 1000) };
+  searchTimes.push(now);
+  const P = new URLSearchParams({ search_terms: q, search_simple: '1', action: 'process', json: '1', page_size: '24', page: String(page || 1), sort_by: 'unique_scans_n', fields: OFF_FIELDS, app_name: 'Tolera', app_version: '2.0' });
+  let i = 0;
+  if (storeSel !== 'all') { P.set('tagtype_' + i, 'stores'); P.set('tag_contains_' + i, 'contains'); P.set('tag_' + i, storeSel.toLowerCase()); i++; }
+  if (st.huOnly !== false) { P.set('tagtype_' + i, 'countries'); P.set('tag_contains_' + i, 'contains'); P.set('tag_' + i, 'hungary'); i++; }
+  return offFetch(OFF + '/cgi/search.pl?' + P.toString());
+}
+async function offProduct(code) {
+  const j = await offFetch(OFF + '/api/v2/product/' + encodeURIComponent(code) + '?fields=' + OFF_FIELDS + '&app_name=Tolera&app_version=2.0');
+  return j && j.status === 1 && j.product ? j.product : null;
+}
+async function runLive(page) {
+  const q = live.q.trim(); if (q.length < 2) return;
+  live.busy = true; live.msg = ''; if (page === 1) { live.res = []; live.count = 0; } live.page = page; renderStores();
+  try {
+    const j = await offSearch(q, page);
+    const prods = (j.products || []).filter(o => o && o.code).map(offToProduct);
+    prods.forEach(registerProduct);
+    live.res = live.res.concat(prods.map(p => p.id)); live.count = +j.count || prods.length;
+    if (!live.res.length) live.msg = T('liveNone');
+  } catch (e) { live.msg = liveMsg(e); }
+  live.busy = false; if (current === 'boltok') renderStores();
+}
+async function lookupEAN(code) {
+  code = String(code || '').replace(/\D/g, '');
+  if (code.length < 8) return toast(T('eanPh'));
+  const cur = DB.products.find(p => p.ean === code);
+  if (cur) return openItem(cur.id, false);
+  const cached = st.cache && st.cache[code];
+  if (cached && (!navigator.onLine || Date.now() - (cached.t || 0) < 30 * 864e5)) { registerProduct(cached); return openItem(cached.id, false); }
+  toast(T('liveBusy'));
+  try {
+    const o = await offProduct(code);
+    if (!o) { if (cached) return openItem(cached.id, false); openSheet(sheetHead() + '<p class="warn">' + esc(T('notFound')) + '</p><div class="acts"><button class="btn" data-go="cimke">' + esc(T('tLabel')) + '</button></div>'); return; }
+    const p = offToProduct(o); registerProduct(p); cachePut(p); openItem(p.id, false);
+  } catch (e) { if (cached) { registerProduct(cached); openItem(cached.id, false); } else openSheet(sheetHead() + '<p class="warn">' + esc(liveMsg(e)) + '</p>'); }
+}
+async function refreshIfStale(p) {
+  if (!p.off || !navigator.onLine || Date.now() - (p.t || 0) < 30 * 864e5) return;
+  try { const o = await offProduct(p.ean); if (o) { const np = offToProduct(o); registerProduct(np); cachePut(np); } } catch (e) {}
+}
+function sheetHead() { return '<div class="shead"><button class="iconbtn" data-close>‹ ' + esc(T('back')) + '</button></div>'; }
+
+/* --- script loader (CDN libraries are cached by the service worker for offline use) */
+const scripts = {};
+function loadScript(url) {
+  if (!scripts[url]) scripts[url] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = url; s.async = true; s.onload = res; s.onerror = () => { delete scripts[url]; rej(new Error('load')); }; document.head.appendChild(s); });
+  return scripts[url];
+}
+const ZXING_URL = 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
+const TESS_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+
+/* --- barcode scanning */
+let scanStop = null;
+function decodeCanvas(Z, canvas) {
+  const hints = new Map();
+  hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
+  hints.set(Z.DecodeHintType.TRY_HARDER, true);
+  const reader = new Z.MultiFormatReader(); reader.setHints(hints);
+  try { const bmp = new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(canvas))); return reader.decode(bmp).getText(); } catch (e) { return null; }
+}
+async function detectAny(canvasOrVideo, canvas) {
+  if ('BarcodeDetector' in window) {
+    try { const bd = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'] }); const r = await bd.detect(canvasOrVideo); if (r && r.length) return r[0].rawValue; } catch (e) {}
+  }
+  try { await loadScript(ZXING_URL); return window.ZXing ? decodeCanvas(window.ZXing, canvas) : null; } catch (e) { return null; }
+}
+function scannerHTML() {
+  return sheetHead() + '<h2 class="dtitle">' + esc(T('scan')) + '</h2>' +
+    '<div class="scanbox"><video id="scv" playsinline muted autoplay></video><div class="scanline"></div></div><p class="sub" id="scmsg">' + esc(T('scanBusy')) + '</p>' +
+    '<div class="field"><label for="eanIn">' + esc(T('eanPh')) + '</label><div style="display:flex;gap:8px"><input id="eanIn" inputmode="numeric" pattern="[0-9]*" autocomplete="off"><button class="btn" data-eanbtn>' + esc(T('lookup')) + '</button></div></div>' +
+    '<div class="acts"><label class="btn sec" for="barPh" style="display:inline-flex;align-items:center">' + esc(T('barPhoto')) + '</label><input id="barPh" type="file" accept="image/*" hidden></div>';
+}
+async function openScanner() {
+  openSheet(scannerHTML());
+  document.getElementById('barPh').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const c = await fileToCanvas(f, 1600); const code = await detectAny(c, c);
+    if (code) { closeSheetAll(); lookupEAN(code); } else document.getElementById('scmsg').textContent = T('barNotRead');
+  });
+  const msg = document.getElementById('scmsg');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { msg.textContent = T('camNA'); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 } }, audio: false }); }
+  catch (e) { msg.textContent = T('camNA'); return; }
+  const v = document.getElementById('scv'); if (!v) { stream.getTracks().forEach(t => t.stop()); return; }
+  v.srcObject = stream; try { await v.play(); } catch (e) {}
+  let stopped = false; scanStop = () => { stopped = true; stream.getTracks().forEach(t => t.stop()); scanStop = null; };
+  const c = document.createElement('canvas');
+  const tick = async () => {
+    if (stopped) return;
+    if (v.videoWidth) {
+      const k = Math.min(1, 960 / v.videoWidth); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+      c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+      const code = await detectAny('BarcodeDetector' in window ? v : c, c);
+      if (code && !stopped) { if (navigator.vibrate) try { navigator.vibrate(60); } catch (e) {} scanStop && scanStop(); closeSheetAll(); lookupEAN(code); return; }
+    }
+    setTimeout(tick, 280);
+  };
+  tick();
+}
+function fileToCanvas(file, max) {
+  return new Promise(res => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c); };
+    img.onerror = () => { const c = document.createElement('canvas'); c.width = c.height = 1; res(c); };
+    img.src = url;
+  });
+}
+
+/* --- OCR (Tesseract.js, Hungarian + English, runs on the phone) */
+function extractIngr(t) {
+  const s = String(t || '').replace(/\r/g, '');
+  const m = s.match(/(összetevők|osszetevok|összetevői|ingredients?|zutaten|ingredientes|složení|ingrédients)\s*[:：]?/i);
+  let out = m ? s.slice(m.index + m[0].length) : s;
+  const end = out.search(/(átlagos tápérték|tápérték|tapertek|nutrition|nährwert|minőségét megőrzi|minőségmegőrzés|fogyaszthatósági|tárolás|nettó tömeg|valores nutricionales|výživové|valeurs nutritionnelles)/i);
+  if (end > 15) out = out.slice(0, end);
+  return out.replace(/-\n/g, '').replace(/\s*\n\s*/g, ' ').replace(/\s{2,}/g, ' ').trim();
+}
+async function ocrPhoto(e) {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const out = document.getElementById('anOut'); const setMsg = m => { out.innerHTML = '<p class="empty">' + esc(m) + '</p>'; };
+  setMsg(T('ocrLoad'));
+  try {
+    await loadScript(TESS_URL);
+    const canvas = await fileToCanvas(f, 2000);
+    const worker = await Tesseract.createWorker(['hun', 'eng'], 1, { logger: m => { if (m.status === 'recognizing text') setMsg(T('ocrBusy').replace('{p}', Math.round((m.progress || 0) * 100))); } });
+    const r = await worker.recognize(canvas);
+    await worker.terminate();
+    const txt = extractIngr(r && r.data && r.data.text);
+    if (!txt) throw new Error('empty');
+    labelDraft.ingr = txt; renderLabel();
+    document.getElementById('anOut').innerHTML = '<p class="note">' + esc(T('ocrHint')) + '</p>';
+    document.getElementById('pi').focus();
+  } catch (err) { setMsg(T('ocrErr')); }
+}
+
+/* --- portion calculator */
+function sorbRange(v) {
+  if (!v) return null;
+  const m = L(v).replace(/,/g, '.').match(/^([\d.]+)(?:–([\d.]+))? g\/100 g/); if (!m) return null;
+  return [parseFloat(m[1]), m[2] ? parseFloat(m[2]) : parseFloat(m[1])];
+}
+const f1 = x => num((Math.round(x * 10) / 10).toFixed(1));
+function portionLines(item, g) {
+  const k = g / 100, out = [];
+  if (item.store || item.own) {
+    const n = item.nut || {};
+    if (n.fructose != null) out.push([T('pFrLab'), f1(n.fructose * k) + ' g']);
+    if (n.polyols != null) out.push([T('pPol'), f1(n.polyols * k) + ' g']);
+    if (n.sugars != null) out.push([T('pSug'), f1(n.sugars * k) + ' g']);
+    return out;
+  }
+  if (item.f && item.f.fg && CATS.includes('f')) {
+    const [fr, gl] = item.f.fg; out.push([T('pFr'), f1(fr * k) + ' g'], [T('pGl'), f1(gl * k) + ' g']);
+    out.push([T('pEx'), fr > gl ? f1((fr - gl) * k) + ' g' : T('pBal')]);
+  }
+  const sr = CATS.includes('s') && item.s && sorbRange(item.s.v);
+  if (sr) out.push([T('pSo'), sr[0] === sr[1] ? '≈ ' + f1(sr[0] * k) + ' g' : '≈ ' + f1(sr[0] * k) + '–' + f1(sr[1] * k) + ' g']);
+  const lr = CATS.includes('l') && item.l && sorbRange(item.l.v);
+  if (lr) out.push([T('pLac'), lr[0] === lr[1] ? '≈ ' + f1(lr[0] * k) + ' g' : '≈ ' + f1(lr[0] * k) + '–' + f1(lr[1] * k) + ' g']);
+  return out;
+}
+function portionHTML(item) {
+  const g0 = item.p || 100;
+  if (!portionLines(item, 100).length) return '';
+  return '<section class="det"><h3>' + esc(T('portionT')) + '</h3><div class="field" style="margin-bottom:4px"><label for="portion">' + esc(T('portionG')) + '</label><input id="portion" data-pid="' + esc(item.id) + '" inputmode="decimal" value="' + g0 + '"></div><dl class="kv" id="portionOut">' + portionOutHTML(item, g0) + '</dl></section>';
+}
+function portionOutHTML(item, g) { return portionLines(item, g).map(l => '<dt>' + esc(l[0]) + '</dt><dd>' + esc(l[1]) + '</dd>').join(''); }
+
+/* --- plate (multi-ingredient meal) & comparison */
+function renderPlate() {
+  st.plate = (st.plate || []).filter(x => byId[x.id] || ownById(x.id));
+  if (!st.plate.length) return '<p class="empty">' + esc(T('plateEmpty')) + '</p>';
+  const items = st.plate.map(x => ({ x, it: byId[x.id] || ownById(x.id) }));
+  const O = ToleraAnalyser.ORDER; const worst = {}, anyKnown = {}; ALLCATS.forEach(c => { worst[c] = 'g'; anyKnown[c] = 0; });
+  let fr = 0, gl = 0, so0 = 0, so1 = 0, sug = 0, frUnk = 0, soUnk = 0, sugN = 0, la0 = 0, la1 = 0, laUnk = 0;
+  let rows = '';
+  items.forEach(({ x, it }, i) => {
+    const rt = ratingsOf(it);
+    CATS.forEach(c => { if (rt[c] !== 'u') { anyKnown[c]++; if (O[rt[c]] > O[worst[c]]) worst[c] = rt[c]; } });
+    const k = (+x.g || 0) / 100;
+    if (it.f && it.f.fg) { fr += it.f.fg[0] * k; gl += it.f.fg[1] * k; }
+    else if (it.nut && it.nut.fructose != null) fr += it.nut.fructose * k;
+    else if (!(it.f && ['fAnimal', 'fNone', 'fGlucose', 'fGlucoseGal', 'fVegLow'].includes(it.f.c))) frUnk++;
+    const sr = it.s && sorbRange(it.s.v);
+    if (sr) { so0 += sr[0] * k; so1 += sr[1] * k; }
+    else if (it.nut && it.nut.polyols != null) { so0 += it.nut.polyols * k; so1 += it.nut.polyols * k; }
+    else if (!(it.s && ['sAnimal', 'sNone', 'sMonLow', 'sNotPolyol', 'sNotSorbitol', 'sGlycerol'].includes(it.s.c))) soUnk++;
+    if (it.nut && it.nut.sugars != null) { sug += it.nut.sugars * k; sugN++; }
+    const lr = it.l && sorbRange(it.l.v);
+    if (lr) { la0 += lr[0] * k; la1 += lr[1] * k; }
+    else if (!(it.l && ['lNone', 'lAnimal', 'lNotLactose'].includes(it.l.c)) && rt.l !== 'g') laUnk++;
+    rows += '<div class="prow"><button class="row" data-open="' + esc(it.id) + '"><span class="t"><b>' + esc(L(it.n)) + '</b><span>' + esc(it.store ? it.store : (T('cat')[it.cat] || T('myProd'))) + '</span></span>' + miniHTML(rt) + '</button>' +
+      '<div class="pctl"><input class="pg" data-pg="' + i + '" inputmode="decimal" value="' + esc(x.g) + '" aria-label="' + esc(T('portionG')) + '"><span>' + esc(T('grams')) + '</span><button class="iconbtn" data-prm="' + i + '" aria-label="' + esc(T('remove')) + '">×</button></div></div>';
+  });
+  CATS.forEach(c => { if (!anyKnown[c]) worst[c] = 'u'; });
+  const kv = [];
+  if ((fr || gl) && CATS.includes('f')) { kv.push([T('plateFr'), f1(fr) + ' g'], [T('plateGl'), f1(gl) + ' g'], [T('plateEx'), (fr - gl > 0 ? '+' : '') + f1(fr - gl) + ' g']); }
+  if (la1 && CATS.includes('l')) kv.push([T('plateLac'), la0 === la1 ? '≈ ' + f1(la0) + ' g' : '≈ ' + f1(la0) + '–' + f1(la1) + ' g']);
+  if (so1 && CATS.includes('s')) kv.push([T('plateSo'), so0 === so1 ? '≈ ' + f1(so0) + ' g' : '≈ ' + f1(so0) + '–' + f1(so1) + ' g']);
+  if (sugN) kv.push([T('plateSug'), f1(sug) + ' g']);
+  const unk = Math.max(CATS.includes('f') ? frUnk : 0, CATS.includes('s') ? soUnk : 0, CATS.includes('l') ? laUnk : 0);
+  return '<p class="sub">' + esc(T('plateT')) + '</p><div class="list">' + rows + '</div>' +
+    '<section class="det"><h3>' + esc(T('plateSum')) + '</h3>' + tilesHTML(worst, null, {}) + '<p class="sub">' + esc(T('plateWorst')) + '</p>' +
+    (kv.length ? '<dl class="kv">' + kv.map(l => '<dt>' + esc(l[0]) + '</dt><dd>' + esc(l[1]) + '</dd>').join('') + '</dl>' : '') +
+    (unk ? '<p class="sub">' + esc(T('plateUnk').replace('{n}', unk)) + '</p>' : '') + '</section>' +
+    '<div class="acts"><button class="btn sec" data-plateclr>' + esc(T('clearPlate')) + '</button></div>';
+}
+
+/* --- optional USDA FoodData Central via the user's own proxy (API key stays server-side) */
+async function usdaFetch(id) {
+  const it = byId[id]; const out = document.getElementById('usdaOut'); if (!it || !out || !st.usda) return;
+  out.innerHTML = '<p class="sub">…</p>';
+  try {
+    const r = await fetch(st.usda.replace(/\/$/, '') + '?q=' + encodeURIComponent(it.n.en)); if (!r.ok) throw 0;
+    const j = await r.json();
+    if (!j || !j.description) { out.innerHTML = '<p class="sub">' + esc(T('usdaNone')) + '</p>'; return; }
+    const lab = { fructose: T('pFr'), glucose: T('pGl'), sucrose: lang === 'hu' ? 'Szacharóz' : 'Sucrose', sugars: T('pSug'), fiber: T('nutK').fiber, fat: T('nutK').fat };
+    out.innerHTML = '<p><b>' + esc(j.description) + '</b> <span class="sub">FDC ' + esc(j.fdcId) + '</span></p><dl class="kv">' + Object.keys(lab).filter(k => j.nutrients && typeof j.nutrients[k] === 'number').map(k => '<dt>' + esc(lab[k]) + '</dt><dd>' + esc(num(j.nutrients[k])) + ' g / 100 g</dd>').join('') + '</dl><p class="sub">' + esc(T('usdaNote')) + '</p><p><a href="https://fdc.nal.usda.gov/food-details/' + encodeURIComponent(j.fdcId) + '/nutrients" target="_blank" rel="noopener">fdc.nal.usda.gov ↗</a></p>';
+  } catch (e) { out.innerHTML = '<p class="sub">' + esc(T('usdaErr')) + '</p>'; }
+}
+
+/* ------------------------------------------------------------------ events */
+let toastT = null;
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2400); }
+function addRecent(q) { q = q.trim(); if (q.length < 2) return; st.recent = [q].concat(st.recent.filter(x => x.toLowerCase() !== q.toLowerCase())).slice(0, 12); persist(); }
+const qInp = document.getElementById('q');
+let qT = null;
+qInp.addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(renderHome, 90); });
+qInp.addEventListener('keydown', e => { if (e.key === 'Enter') { addRecent(qInp.value); qInp.blur(); } });
+document.getElementById('qClr').addEventListener('click', () => { qInp.value = ''; renderHome(); qInp.focus(); });
+document.getElementById('langBtn').addEventListener('click', () => { lang = lang === 'hu' ? 'en' : 'hu'; st.lang = lang; persist(); applyLang(); refresh(); if (sheet.classList.contains('open')) closeSheetAll(); });
+document.getElementById('setBtn').addEventListener('click', openSettings);
+document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) { browseCat = current === 'bongeszes' && b.dataset.v === 'bongeszes' ? null : browseCat; go(b.dataset.v); } });
+function closeSheetAll() { sheetStack = []; closeSheet(); }
+function onClick(e) {
+  const t = e.target.closest('[data-open],[data-q],[data-cat],[data-filt],[data-store],[data-lt],[data-tog],[data-close],[data-jump],[data-sub],[data-set],[data-hub],[data-hubr],[data-ai],[data-go],[data-copy],[data-del],[data-live],[data-ean],[data-scan],[data-eanbtn],[data-plate],[data-prm],[data-plateclr],[data-usda],[data-more],[data-huonly],[data-clearcache],[data-watch],[data-opensettings]');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.live !== undefined) { live.q = d.live; go('boltok'); runLive(1); return; }
+  if (d.ean !== undefined) { lookupEAN(d.ean); return; }
+  if (d.scan !== undefined) { openScanner(); return; }
+  if (d.eanbtn !== undefined) { const v = (document.getElementById('eanIn') || {}).value; closeSheetAll(); lookupEAN(v); return; }
+  if (d.plate !== undefined) { const it = byId[d.plate] || ownById(d.plate); st.plate = (st.plate || []).concat([{ id: d.plate, g: (it && it.p) || 100 }]); listTab = 'plate'; persist(); toast(T('plateAdded')); return; }
+  if (d.prm !== undefined) { st.plate.splice(+d.prm, 1); persist(); renderLists(); return; }
+  if (d.plateclr !== undefined) { st.plate = []; persist(); renderLists(); return; }
+  if (d.usda !== undefined) { usdaFetch(d.usda); return; }
+  if (d.more !== undefined) { runLive(live.page + 1); return; }
+  if (d.huonly !== undefined) { st.huOnly = st.huOnly === false; persist(); if (live.q) runLive(1); else renderStores(); return; }
+  if (d.opensettings !== undefined) { openSettings(); return; }
+  if (d.watch !== undefined) {
+    st.watch = Object.assign({ h: true, s: true, f: true, l: true, g: true, e: true }, st.watch || {});
+    const k = d.watch; const next = !(st.watch[k] !== false);
+    if (!next && k !== 'e' && ALLCATS.filter(c => st.watch[c] !== false && c !== k).length === 0) { toast(T('watchMin')); return; }
+    st.watch[k] = next; applyWatch(); persist(); openSettings(); return;
+  }
+  if (d.clearcache !== undefined) { Object.keys(st.cache || {}).forEach(k => { const id = 'off_' + k; delete byId[id]; INDEX = INDEX.filter(x => x.id !== id); }); st.cache = {}; persist(); openSettings(); return; }
+  if (d.open !== undefined) { if (current === 'kereses' && qInp.value.trim()) addRecent(qInp.value); openItem(d.open, sheet.classList.contains('open')); }
+  else if (d.q !== undefined) { qInp.value = d.q; if (current !== 'kereses') go('kereses'); else renderHome(); }
+  else if (d.cat !== undefined) { browseCat = d.cat || null; browseFilt = {}; if (current !== 'bongeszes') go('bongeszes'); else renderBrowse(); window.scrollTo(0, 0); }
+  else if (d.filt !== undefined) { browseFilt[d.filt] = !browseFilt[d.filt]; renderBrowse(); }
+  else if (d.store !== undefined) { storeSel = d.store; if (live.q && live.res.length) runLive(1); else renderStores(); }
+  else if (d.lt !== undefined) { listTab = d.lt; renderLists(); }
+  else if (d.tog !== undefined) {
+    const k = d.tog, id = d.id; const on = st[k].includes(id);
+    st[k] = on ? st[k].filter(x => x !== id) : [id].concat(st[k]);
+    if (!on && k === 'safe') st.block = st.block.filter(x => x !== id);
+    if (!on && k === 'block') st.safe = st.safe.filter(x => x !== id);
+    persist(); sheetStack = []; openItem(id, false);
+  }
+  else if (d.close !== undefined) closeSheet();
+  else if (d.jump !== undefined) { const s = document.getElementById('d-' + d.jump); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else if (d.sub !== undefined) openItem(d.sub, true);
+  else if (d.set !== undefined) { st[d.set] = d.val; if (d.set === 'lang') { lang = d.val; applyLang(); } if (d.set === 'theme') applyTheme(); Object.keys(prodCache).forEach(k => delete prodCache[k]); persist(); openSettings(); }
+  else if (d.hub !== undefined) openHub(d.hub);
+  else if (d.hubr !== undefined) { hubState.r = d.hubr; renderHub(); }
+  else if (d.ai !== undefined) askAI(d.ai);
+  else if (d.go !== undefined) { if (d.go === 'cimke' && qInp.value.trim() && !labelDraft.name) labelDraft.name = qInp.value.trim(); go(d.go); }
+  else if (d.copy !== undefined) copySummary(d.copy);
+  else if (d.del !== undefined) { st.own = st.own.filter(o => o.id !== d.del); ['fav', 'safe', 'block'].forEach(k => { st[k] = st[k].filter(x => x !== d.del); }); persist(); closeSheetAll(); }
+}
+document.addEventListener('click', onClick);
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'portion') { const it = byId[t.dataset.pid] || ownById(t.dataset.pid); const g = parseFloat(String(t.value).replace(',', '.')); const o = document.getElementById('portionOut'); if (it && o && g >= 0) o.innerHTML = portionOutHTML(it, g); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.classList && t.classList.contains('pg')) { const g = parseFloat(String(t.value).replace(',', '.')); if (st.plate[+t.dataset.pg] && g >= 0) { st.plate[+t.dataset.pg].g = g; persist(); renderLists(); } }
+  if (t.id === 'usdaUrl') { const v = t.value.trim(); st.usda = /^https:\/\//.test(v) ? v : ''; persist(); }
+});
+window.addEventListener('online', refresh); window.addEventListener('offline', refresh);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet(); });
+window.addEventListener('scroll', () => document.getElementById('top').classList.toggle('scrolled', window.scrollY > 4), { passive: true });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['kereses', 'bongeszes', 'boltok', 'cimke', 'listak'].includes(h) && h !== current) go(h); });
+
+/* ------------------------------------------------------------------ boot */
+applyTheme(); applyLang();
+fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  DB = d; DB.foods.forEach(f => { byId[f.id] = f; }); DB.products.forEach(p => { p.kind = 'prod'; byId[p.id] = p; });
+  buildIndex(); loadCache();
+  const h = location.hash.slice(1);
+  go(['kereses', 'bongeszes', 'boltok', 'cimke', 'listak'].includes(h) ? h : 'kereses');
+}).catch(() => { view.innerHTML = '<p class="warn">' + esc(T('loadErr')) + '</p>'; });
+connect();
+if ('serviceWorker' in navigator && !IN_FRAME && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
+}
+</script>
+</body>
+</html>
